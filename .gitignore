@@ -1,50 +1,28 @@
-# Logs
-logs
+node_modules/
+dist/
+build/
+.env
+.env.local
 *.log
+.vscode/
+.idea/
+.DS_Store
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-node_modules
-dist
-dist-ssr
-*.local
-
-# Environment variables (contains secrets)
-.env
-.env.local
-.env.production
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# APK builds
+android/
+ios/
 *.apk
 *.aab
+capacitor.config.json
 
-# Capacitor / Android
-android/.gradle/
-android/build/
-android/app/build/
-android/local.properties
-android/captures/
-android/.externalNativeBuild/
+# Large media and archives that do not belong in the repo
+*.mp3
+*.m4a
+*.wav
+*.zip
+!docs/**/*.zip
 
-# Keystore (sensitive!)
-android/app/dormflow-release.keystore
-android/app/keystore.properties
-
-# Allow APK and landing page in docs/ for GitHub Pages
-!docs/
-!docs/*.apk
-!docs/*.html
+# Local workspace and backup copies
+backup/
+.freebuff/
