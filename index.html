@@ -63,6 +63,9 @@
   .brand-sub{font-size:.66rem;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
   .nav-cta{display:none}
   @media(min-width:760px){.nav-cta{display:inline-flex}}
+  .nav-link{display:none;font-size:.86rem;font-weight:600;color:var(--muted);margin-left:auto;margin-right:14px}
+  .nav-link:hover{color:#fff}
+  @media(min-width:760px){.nav-link{display:inline}}
 
   /* ---------- buttons ---------- */
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
@@ -195,6 +198,35 @@
     background:rgba(52,211,153,.16);margin-top:1px}
   .tick svg{width:12px;height:12px;fill:#34d399}
 
+  /* ---------- team ---------- */
+  .team{display:grid;gap:14px}
+  @media(min-width:760px){.team{grid-template-columns:repeat(3,1fr)}}
+  .member{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    padding:24px 18px;text-align:center;overflow:hidden;transition:transform .3s var(--ease),border-color .3s}
+  .member:hover{transform:translateY(-5px);border-color:rgba(59,130,246,.45)}
+  .member::before{content:"";position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:200px;height:200px;
+    border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.16),transparent 70%);pointer-events:none}
+  .avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:top center;display:block;margin:0 auto 14px;
+    border:2px solid rgba(59,130,246,.5);box-shadow:0 0 0 5px rgba(37,99,235,.1),0 12px 28px rgba(0,0,0,.5);position:relative;z-index:1}
+  .member .eyebrow{font-size:.63rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#60a5fa;margin-bottom:6px}
+  .member h3{font-size:1.12rem;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+  .member p{font-size:.83rem;color:var(--muted);line-height:1.6;margin-bottom:16px}
+  .ig{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;
+    font-size:.8rem;font-weight:700;color:#fff;padding:11px 16px;min-height:44px;border-radius:999px;
+    background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);box-shadow:0 6px 18px -6px rgba(253,29,29,.6);
+    transition:transform .18s var(--ease)}
+  .ig:active{transform:scale(.97)}
+  .ig svg{width:15px;height:15px;fill:#fff;flex:none}
+  .join{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;margin-top:16px;
+    background:linear-gradient(150deg,rgba(37,99,235,.16),rgba(124,58,237,.12));
+    border:1px solid rgba(59,130,246,.28);border-radius:var(--r);padding:26px 20px}
+  @media(min-width:760px){.join{flex-direction:row;text-align:left;padding:26px 28px;gap:24px}}
+  .join img{width:78px;height:78px;border-radius:18px;background:#fff;padding:6px;object-fit:contain;flex:none;
+    box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  .join h3{font-size:1.12rem;font-weight:800;letter-spacing:-.02em;margin-bottom:5px}
+  .join p{font-size:.86rem;color:var(--muted);max-width:48ch}
+  .join .ig{width:auto;margin-top:12px}
+
   /* ---------- steps ---------- */
   .steps{display:grid;gap:12px}
   @media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
@@ -267,6 +299,7 @@
         <div class="brand-sub">Hostel Suite</div>
       </div>
     </div>
+    <a href="#team" class="nav-link">Team</a>
     <a class="btn btn-primary btn-sm nav-cta" href="UCE-IT-Release-v3.0.9.apk" download>
       <svg viewBox="0 0 24 24"><path d="M12 3v12l4-4 1.4 1.4L12 18l-5.4-5.6L8 11l4 4V3zM5 21v-2h14v2H5z"/></svg>
       Download APK
@@ -470,6 +503,61 @@
     </div>
   </section>
 
+  <!-- TEAM -->
+  <section id="team">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="kicker">The team</div>
+        <h2>Made by students, for students</h2>
+        <p>UCE IT is designed, built and tested by the students of UCE Ariyalur.</p>
+      </div>
+      <div class="team">
+        <article class="member rv">
+          <img class="avatar" src="dev-varun.jpg" alt="Varun C" loading="lazy" width="96" height="96" />
+          <div class="eyebrow">Creator of UCE IT</div>
+          <h3>Varun C</h3>
+          <p>Designed and built UCE IT from the ground up — system architecture and lead development.</p>
+          <a class="ig" href="https://www.instagram.com/mr_varun_c" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M12 2c2.7 0 3 0 4.1.1 1 0 1.7.2 2.3.4.6.3 1.1.6 1.6 1.1s.8 1 1.1 1.6c.2.6.4 1.3.4 2.3C21.6 8.6 21.6 9 21.6 12s0 3.4-.1 4.5c0 1-.2 1.7-.4 2.3-.3.6-.6 1.1-1.1 1.6s-1 .8-1.6 1.1c-.6.2-1.3.4-2.3.4-1.1.1-1.4.1-4.1.1s-3 0-4.1-.1c-1 0-1.7-.2-2.3-.4-.6-.3-1.1-.6-1.6-1.1s-.8-1-1.1-1.6c-.2-.6-.4-1.3-.4-2.3C2.4 15.4 2.4 15 2.4 12s0-3.4.1-4.5c0-1 .2-1.7.4-2.3.3-.6.6-1.1 1.1-1.6s1-.8 1.6-1.1c.6-.2 1.3-.4 2.3-.4C9 2 9.3 2 12 2zm0 5.1a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8zm0 8.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm6.3-8.3a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0z"/></svg>
+            @mr_varun_c
+          </a>
+        </article>
+        <article class="member rv">
+          <img class="avatar" src="dev-veerakumar.jpg" alt="Veerakumar" loading="lazy" width="96" height="96" />
+          <div class="eyebrow">Developer</div>
+          <h3>Veerakumar</h3>
+          <p>Core developer of UCE IT — built the app end to end with the lead team.</p>
+          <a class="ig" href="https://www.instagram.com/devilx_kumar_" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M12 2c2.7 0 3 0 4.1.1 1 0 1.7.2 2.3.4.6.3 1.1.6 1.6 1.1s.8 1 1.1 1.6c.2.6.4 1.3.4 2.3C21.6 8.6 21.6 9 21.6 12s0 3.4-.1 4.5c0 1-.2 1.7-.4 2.3-.3.6-.6 1.1-1.1 1.6s-1 .8-1.6 1.1c-.6.2-1.3.4-2.3.4-1.1.1-1.4.1-4.1.1s-3 0-4.1-.1c-1 0-1.7-.2-2.3-.4-.6-.3-1.1-.6-1.6-1.1s-.8-1-1.1-1.6c-.2-.6-.4-1.3-.4-2.3C2.4 15.4 2.4 15 2.4 12s0-3.4.1-4.5c0-1 .2-1.7.4-2.3.3-.6.6-1.1 1.1-1.6s1-.8 1.6-1.1c.6-.2 1.3-.4 2.3-.4C9 2 9.3 2 12 2zm0 5.1a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8zm0 8.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm6.3-8.3a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0z"/></svg>
+            @devilx_kumar_
+          </a>
+        </article>
+        <article class="member rv">
+          <img class="avatar" src="dev-umar.jpg" alt="Umar Sheriff" loading="lazy" width="96" height="96" />
+          <div class="eyebrow">UI/UX and testing</div>
+          <h3>Umar Sheriff</h3>
+          <p>Crafted the user experience and checked the quality of every screen of UCE IT.</p>
+          <a class="ig" href="https://www.instagram.com/umar_56769" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M12 2c2.7 0 3 0 4.1.1 1 0 1.7.2 2.3.4.6.3 1.1.6 1.6 1.1s.8 1 1.1 1.6c.2.6.4 1.3.4 2.3C21.6 8.6 21.6 9 21.6 12s0 3.4-.1 4.5c0 1-.2 1.7-.4 2.3-.3.6-.6 1.1-1.1 1.6s-1 .8-1.6 1.1c-.6.2-1.3.4-2.3.4-1.1.1-1.4.1-4.1.1s-3 0-4.1-.1c-1 0-1.7-.2-2.3-.4-.6-.3-1.1-.6-1.6-1.1s-.8-1-1.1-1.6c-.2-.6-.4-1.3-.4-2.3C2.4 15.4 2.4 15 2.4 12s0-3.4.1-4.5c0-1 .2-1.7.4-2.3.3-.6.6-1.1 1.1-1.6s1-.8 1.6-1.1c.6-.2 1.3-.4 2.3-.4C9 2 9.3 2 12 2zm0 5.1a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8zm0 8.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm6.3-8.3a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0z"/></svg>
+            @umar_56769
+          </a>
+        </article>
+      </div>
+
+      <div class="join rv">
+        <img src="moon-logo.png" alt="MooN Software Solutions" loading="lazy" width="78" height="78" />
+        <div>
+          <h3>Want to join our team?</h3>
+          <p>MooN Software Solutions builds campus software. We look for developers, designers and testers. Say hello on Instagram.</p>
+          <a class="ig" href="https://www.instagram.com/moon_amudhan" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24"><path d="M12 2c2.7 0 3 0 4.1.1 1 0 1.7.2 2.3.4.6.3 1.1.6 1.6 1.1s.8 1 1.1 1.6c.2.6.4 1.3.4 2.3C21.6 8.6 21.6 9 21.6 12s0 3.4-.1 4.5c0 1-.2 1.7-.4 2.3-.3.6-.6 1.1-1.1 1.6s-1 .8-1.6 1.1c-.6.2-1.3.4-2.3.4-1.1.1-1.4.1-4.1.1s-3 0-4.1-.1c-1 0-1.7-.2-2.3-.4-.6-.3-1.1-.6-1.6-1.1s-.8-1-1.1-1.6c-.2-.6-.4-1.3-.4-2.3C2.4 15.4 2.4 15 2.4 12s0-3.4.1-4.5c0-1 .2-1.7.4-2.3.3-.6.6-1.1 1.1-1.6s1-.8 1.6-1.1c.6-.2 1.3-.4 2.3-.4C9 2 9.3 2 12 2zm0 5.1a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8zm0 8.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm6.3-8.3a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0z"/></svg>
+            @moon_amudhan
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- STEPS -->
   <section id="install">
     <div class="wrap">
@@ -546,6 +634,7 @@
         </div>
         <div class="foot-links">
           <a href="app/">Web app</a>
+          <a href="#team">Team</a>
           <a href="#install">How to install</a>
           <a href="#faq">Questions</a>
           <a href="https://www.instagram.com/moon_amudhan" target="_blank" rel="noopener noreferrer">MooN Software Solutions</a>
