@@ -1,5 +1,5 @@
 import { getCurrentUser } from '../../auth.js';
-import { markAttendance, getAttendance, hasAttendanceForDate, getMonthlyAttendance } from '../../store.js';
+import { markAttendance, getAttendance, hasAttendanceForDate, getMonthlyAttendance, todayLocalDate } from '../../store.js';
 import { caretakerNav, showToast, escapeHtml, renderPageHeader } from '../../helpers.js';
 
 export default async function caretakerAttendance(app) {
@@ -7,7 +7,7 @@ export default async function caretakerAttendance(app) {
   if (!user) return;
 
   const hostelType = user.hostelType || (user.role === 'boys_caretaker' ? 'Boys' : 'Girls');
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayLocalDate();
   const now = new Date();
   const curYear = now.getFullYear();
   const curMonth = now.getMonth() + 1;

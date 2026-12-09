@@ -1,10 +1,18 @@
 import { getCurrentUser, logout, changePassword } from '../../auth.js';
 import { navigate } from '../../router.js';
+import { getMyAttendance } from '../../store.js';
 import { studentNav, getInitials, showToast, showModal, renderPageHeader, renderAvatar, escapeHtml } from '../../helpers.js';
 
-export default function profilePage(app) {
+export default async function profilePage(app) {
   const user = getCurrentUser();
   if (!user) return;
+
+  const now = new Date();
+  let attendance = { rows: [], present: 0, absent: 0, leave: 0 };
+  try {
+    attendance = await getMyAttendance(user.id, now.getFullYear(), now.getMonth() + 1);
+  } catch {}
+  const monthLabel = now.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
 
   app.innerHTML = `
     ${renderPageHeader('UCE IT', '')}
@@ -50,6 +58,36 @@ export default function profilePage(app) {
           <span class="profile-field-label">Hostel</span>
           <span class="profile-field-value">${escapeHtml(user.hostelType)} Hostel</span>
         </div>
+      </div>
+
+      <div class="profile-section card animate-fade-in">
+        <div class="profile-section-title">My Attendance — ${monthLabel}</div>
+        <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;margin-top:var(--space-sm);">
+          <div class="stat-card" style="flex:1;min-width:70px;text-align:center;padding:10px;">
+            <div class="stat-value" style="color:var(--status-success);">${attendance.present}</div>
+            <div class="stat-label">Present</div>
+          </div>
+          <div class="stat-card" style="flex:1;min-width:70px;text-align:center;padding:10px;">
+            <div class="stat-value" style="color:var(--error);">${attendance.absent}</div>
+            <div class="stat-label">Absent</div>
+          </div>
+          <div class="stat-card" style="flex:1;min-width:70px;text-align:center;padding:10px;">
+            <div class="stat-value" style="color:var(--status-warning);">${attendance.leave}</div>
+            <div class="stat-label">On Leave</div>
+          </div>
+        </div>
+        ${attendance.rows.length > 0 ? `
+          <div style="margin-top:var(--space-sm);">
+            ${attendance.rows.slice(0, 7).map(r => `
+              <div class="profile-field">
+                <span class="profile-field-label">${new Date(r.date + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span>
+                <span class="profile-field-value" style="color:${r.status === 'PRESENT' ? 'var(--status-success)' : r.status === 'LEAVE' ? 'var(--status-warning)' : 'var(--error)'};font-weight:600;">${r.status === 'PRESENT' ? 'Present' : r.status === 'LEAVE' ? 'On Leave' : 'Absent'}</span>
+              </div>
+            `).join('')}
+          </div>
+        ` : `
+          <p class="label-sm text-muted" style="margin-top:var(--space-sm);">No attendance marked for this month yet.</p>
+        `}
       </div>
 
       <div class="profile-section card animate-fade-in">

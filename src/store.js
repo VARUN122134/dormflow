@@ -814,8 +814,14 @@ export async function getMessMembers() {
 
 // ======== ATTENDANCE ========
 
+// Local date, so the record matches the date the caretaker sees on screen.
+export function todayLocalDate() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+}
+
 export async function markAttendance(hostelType, userId) {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayLocalDate();
 
   const { data: students, error: fetchError } = await supabase
     .from('profiles')
@@ -868,14 +874,36 @@ export async function getAttendanceByDate(date) {
 }
 
 export async function hasAttendanceForDate(date, hostelType) {
-  const { data, error } = await supabase
+  const { count, error } = await supabase
     .from('attendance')
     .select('id', { count: 'exact', head: true })
     .eq('date', date)
-    .eq('hostel_type', hostelType)
-    .limit(1);
+    .eq('hostel_type', hostelType);
   if (error) throw error;
-  return (data || []).length > 0;
+  return (count || 0) > 0;
+}
+
+export async function getMyAttendance(studentId, year, month) {
+  const start = `${year}-${String(month).padStart(2, '0')}-01`;
+  const lastDay = new Date(year, month, 0).getDate();
+  const end = `${year}-${String(month).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
+
+  const { data, error } = await supabase
+    .from('attendance')
+    .select('date, status')
+    .eq('student_id', studentId)
+    .gte('date', start)
+    .lte('date', end)
+    .order('date', { ascending: false });
+  if (error) throw error;
+
+  const rows = data || [];
+  return {
+    rows,
+    present: rows.filter(r => r.status === 'PRESENT').length,
+    absent: rows.filter(r => r.status === 'ABSENT').length,
+    leave: rows.filter(r => r.status === 'LEAVE').length,
+  };
 }
 
 export async function getMonthlyAttendance(year, month) {
