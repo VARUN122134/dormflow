@@ -695,6 +695,18 @@
   overflow-x: auto;
   padding-bottom: var(--space-sm);
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.filter-tabs::-webkit-scrollbar,
+.meal-tabs::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.meal-tabs,
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 .filter-tab {
   padding: 8px 16px;

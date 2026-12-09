@@ -1473,7 +1473,7 @@ Minimum version required to store current data is: `+c+`.
               ${m_(e,`user-card-avatar`)}
               <div class="user-card-info">
                 <div class="user-card-name">${Z(e.name)} ${e.isApproved?``:`<span class="chip chip-pending" style="font-size:10px;padding:2px 8px;">Pending</span>`}</div>
-                <div class="user-card-id">${e.registrationNo?`Reg No: ${Z(e.registrationNo)}`:`ID: ${Z(e.id)}`}</div>
+                <div class="user-card-id">${e.registrationNo?`Reg No: ${Z(e.registrationNo)}`:Z(e.email||``)}</div>
                 <div style="margin-top:4px;">
                   <span class="chip chip-info" style="font-size:10px;padding:2px 8px;">${l(e.role)}</span>
                   ${e.hostelType?`<span class="chip chip-neutral" style="font-size:10px;padding:2px 8px;">${e.hostelType}</span>`:``}
@@ -1854,7 +1854,7 @@ Minimum version required to store current data is: `+c+`.
         <div style="padding:16px;padding-bottom:80px;">
           <h2 style="margin:0 0 16px 0;font-size:20px;font-weight:600;">Announcements</h2>
 
-          <div id="filterTabs" style="display:flex;gap:6px;margin-bottom:16px;overflow-x:auto;">
+          <div id="filterTabs" class="no-scrollbar" style="display:flex;gap:6px;margin-bottom:16px;overflow-x:auto;">
             <button class="btn btn-sm btn-primary" data-filter="all">All</button>
             <button class="btn btn-sm btn-ghost" data-filter="announcement">Announcements</button>
             <button class="btn btn-sm btn-ghost" data-filter="event">Events</button>

@@ -85,7 +85,7 @@ export default async function userManagement(app) {
               ${renderAvatar(u, 'user-card-avatar')}
               <div class="user-card-info">
                 <div class="user-card-name">${escapeHtml(u.name)} ${!u.isApproved ? '<span class="chip chip-pending" style="font-size:10px;padding:2px 8px;">Pending</span>' : ''}</div>
-                <div class="user-card-id">${u.registrationNo ? `Reg No: ${escapeHtml(u.registrationNo)}` : `ID: ${escapeHtml(u.id)}`}</div>
+                <div class="user-card-id">${u.registrationNo ? `Reg No: ${escapeHtml(u.registrationNo)}` : escapeHtml(u.email || '')}</div>
                 <div style="margin-top:4px;">
                   <span class="chip chip-info" style="font-size:10px;padding:2px 8px;">${roleLabel(u.role)}</span>
                   ${u.hostelType ? `<span class="chip chip-neutral" style="font-size:10px;padding:2px 8px;">${u.hostelType}</span>` : ''}

@@ -23,7 +23,7 @@ export default async function announcementsPage(app) {
         <div style="padding:16px;padding-bottom:80px;">
           <h2 style="margin:0 0 16px 0;font-size:20px;font-weight:600;">Announcements</h2>
 
-          <div id="filterTabs" style="display:flex;gap:6px;margin-bottom:16px;overflow-x:auto;">
+          <div id="filterTabs" class="no-scrollbar" style="display:flex;gap:6px;margin-bottom:16px;overflow-x:auto;">
             <button class="btn btn-sm btn-primary" data-filter="all">All</button>
             <button class="btn btn-sm btn-ghost" data-filter="announcement">Announcements</button>
             <button class="btn btn-sm btn-ghost" data-filter="event">Events</button>
