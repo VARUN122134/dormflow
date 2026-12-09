@@ -167,6 +167,15 @@ export async function getLeavesByStudent(studentId) {
   return (data || []).map(normLeave);
 }
 
+export async function cancelLeave(leaveId) {
+  const { error } = await supabase
+    .from('leaves')
+    .delete()
+    .eq('leave_id', leaveId)
+    .eq('approval_status', 'Pending');
+  if (error) throw error;
+}
+
 export async function getLeavesByHostel(hostelType) {
   const { data: students, error: sErr } = await supabase
     .from('profiles').select('id').eq('hostel_type', hostelType).eq('role', 'student');

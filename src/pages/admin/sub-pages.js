@@ -6,33 +6,59 @@ import { adminNav, statusChip, formatDateRange, getInitials, showToast, showModa
 export async function adminLeaves(app) {
   const rawLeaves = await getLeaves();
   const leaves = rawLeaves.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+  let filter = 'All';
 
-  app.innerHTML = `
-    ${renderPageHeader('All Leave Requests', `${leaves.length} total`)}
-    <div class="page">
-      <div style="display:flex;flex-direction:column;gap:var(--space-sm);" class="stagger">
-        ${leaves.map(l => {
-          const student = l.student;
-          return `
-            <div class="leave-card animate-fade-in-up">
-              <div class="leave-card-header">
-                <div class="leave-card-student">
-                  <div class="leave-card-avatar">${getInitials(student?.name || 'U')}</div>
-                  <div>
-                    <div class="leave-card-name">${escapeHtml(student?.name || 'Unknown')}</div>
-                    <div class="leave-card-meta">${escapeHtml(student?.hostelType || '')} Hostel • ${escapeHtml(student?.department || '')}</div>
+  await render();
+
+  async function render() {
+    const list = filter === 'All' ? leaves : leaves.filter(l => l.approvalStatus === filter);
+
+    app.innerHTML = `
+      ${renderPageHeader('All Leave Requests', `${leaves.length} total`)}
+      <div class="page">
+        <div class="filter-tabs" id="leaveFilters">
+          ${['All', 'Pending', 'Approved', 'Rejected'].map(f => `
+            <button class="filter-tab ${filter === f ? 'active' : ''}" data-filter="${f}">${f}</button>
+          `).join('')}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:var(--space-sm);margin-top:var(--space-md);" class="stagger">
+          ${list.length > 0 ? list.map(l => {
+            const student = l.student;
+            return `
+              <div class="leave-card animate-fade-in-up">
+                <div class="leave-card-header">
+                  <div class="leave-card-student">
+                    <div class="leave-card-avatar">${getInitials(student?.name || 'U')}</div>
+                    <div>
+                      <div class="leave-card-name">${escapeHtml(student?.name || 'Unknown')}</div>
+                      <div class="leave-card-meta">${escapeHtml(student?.registrationNo || '')}${student?.registrationNo ? ' • ' : ''}${escapeHtml(student?.hostelType || '')} Hostel • ${escapeHtml(student?.department || '')}</div>
+                    </div>
                   </div>
+                  ${statusChip(l.approvalStatus)}
                 </div>
-                ${statusChip(l.approvalStatus)}
+                <div class="leave-card-meta">${formatDateRange(l.outDate, l.inDate)} • ${escapeHtml(l.type || '')}</div>
+                ${l.reason ? `<div class="leave-card-meta" style="margin-top:4px;">Reason: ${escapeHtml(l.reason)}</div>` : ''}
               </div>
-              <div class="leave-card-meta">${formatDateRange(l.outDate, l.inDate)} • ${l.type}</div>
+            `;
+          }).join('') : `
+            <div class="empty-state">
+              <span class="material-icons-outlined">event_busy</span>
+              <div class="empty-state-title">No ${filter.toLowerCase()} requests</div>
+              <div class="empty-state-desc">Nothing to show in this tab.</div>
             </div>
-          `;
-        }).join('')}
+          `}
+        </div>
       </div>
-    </div>
-    ${adminNav('leaves')}
-  `;
+      ${adminNav('leaves')}
+    `;
+
+    document.querySelectorAll('#leaveFilters .filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        filter = tab.dataset.filter;
+        render();
+      });
+    });
+  }
 }
 
 export function adminProfile(app) {
@@ -53,10 +79,6 @@ export function adminProfile(app) {
 
       <div class="profile-section card animate-fade-in">
         <div class="profile-section-title">Account Details</div>
-        <div class="profile-field">
-          <span class="profile-field-label">User ID</span>
-          <span class="profile-field-value">${escapeHtml(user.id)}</span>
-        </div>
         <div class="profile-field">
           <span class="profile-field-label">Email</span>
           <span class="profile-field-value">${escapeHtml(user.email)}</span>

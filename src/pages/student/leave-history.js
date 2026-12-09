@@ -3,8 +3,8 @@
    ======================================== */
 
 import { getCurrentUser } from '../../auth.js';
-import { getLeavesByStudent, getOutpassByLeave } from '../../store.js';
-import { studentNav, statusChip, formatDateRange, renderPageHeader } from '../../helpers.js';
+import { getLeavesByStudent, getOutpassByLeave, cancelLeave } from '../../store.js';
+import { studentNav, statusChip, formatDateRange, renderPageHeader, showModal, showToast, escapeHtml } from '../../helpers.js';
 
 export default async function leaveHistoryPage(app) {
   const user = getCurrentUser();
@@ -70,6 +70,12 @@ export default async function leaveHistoryPage(app) {
                     View QR
                   </a>
                 ` : ''}
+                ${l.approvalStatus === 'Pending' ? `
+                  <button class="btn btn-outline btn-sm cancel-leave-btn" data-leave-id="${escapeHtml(l.leaveId)}" style="margin-top:var(--space-sm);color:var(--status-danger);border-color:var(--status-danger);">
+                    <span class="material-icons-outlined" style="font-size:16px;">cancel</span>
+                    Cancel Request
+                  </button>
+                ` : ''}
               </div>
             `;
           }).join('') : `
@@ -89,6 +95,27 @@ export default async function leaveHistoryPage(app) {
       tab.addEventListener('click', async () => {
         filter = tab.dataset.filter;
         await render();
+      });
+    });
+
+    // Cancel a pending request
+    document.querySelectorAll('.cancel-leave-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const leaveId = btn.dataset.leaveId;
+        showModal(
+          'Cancel Request',
+          'This pending leave request will be removed. You can apply again later.',
+          async () => {
+            try {
+              await cancelLeave(leaveId);
+              showToast('Request cancelled', 'success');
+              await render();
+            } catch (err) {
+              showToast(err.message || 'Could not cancel the request', 'error');
+            }
+          },
+          'Cancel Request'
+        );
       });
     });
   }
