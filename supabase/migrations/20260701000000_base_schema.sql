@@ -126,6 +126,15 @@ create table if not exists public.app_config (
   updated_at timestamptz not null default now()
 );
 
+-- Default settings shown on Admin > Configuration
+insert into public.app_config (key, value) values
+  ('hostel_name', '"UCE Ariyalur Hostel"'::jsonb),
+  ('contact_phone', '"+91 4329 200000"'::jsonb),
+  ('contact_email', '"hostel@ucea.edu.in"'::jsonb),
+  ('gate_out_timeout_hours', '"12"'::jsonb),
+  ('app_title', '"UCE IT Hostel"'::jsonb)
+on conflict (key) do nothing;
+
 -- ─────────────────────────────────────────────────────────────────────────
 -- 7. ANNOUNCEMENTS
 -- ─────────────────────────────────────────────────────────────────────────
@@ -178,7 +187,7 @@ create index if not exists poll_votes_poll_idx   on public.poll_votes (poll_id);
 create table if not exists public.mess_menu (
   id         uuid primary key default gen_random_uuid(),
   menu_date  date not null,
-  meal_type  text not null check (meal_type in ('Breakfast', 'Lunch', 'Snacks', 'Dinner')),
+  meal_type  text not null,   -- morning_tea | breakfast | lunch | snacks | dinner (set by the app)
   items      text not null,
   created_by uuid references public.profiles(id) on delete set null,
   created_at timestamptz not null default now(),
@@ -298,6 +307,21 @@ create policy "profiles_update_admin" on public.profiles
   for update to authenticated
   using ((select role from public.profiles where id = auth.uid()) = 'admin')
   with check ((select role from public.profiles where id = auth.uid()) = 'admin');
+
+-- Staff must be able to change student status (gate check-out, room moves, approvals)
+drop policy if exists "profiles_update_staff" on public.profiles;
+create policy "profiles_update_staff" on public.profiles
+  for update to authenticated
+  using (
+    role = 'student'
+    and (select role from public.profiles where id = auth.uid())
+        in ('admin', 'boys_caretaker', 'girls_caretaker', 'security', 'mess_incharge')
+  )
+  with check (
+    role = 'student'
+    and (select role from public.profiles where id = auth.uid())
+        in ('admin', 'boys_caretaker', 'girls_caretaker', 'security', 'mess_incharge')
+  );
 
 drop policy if exists "profiles_delete_admin" on public.profiles;
 create policy "profiles_delete_admin" on public.profiles

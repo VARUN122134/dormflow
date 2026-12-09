@@ -19,6 +19,14 @@ create table if not exists public.complaints (
   updated_at     timestamptz not null default now()
 );
 
+-- The table normally comes from dormflow_v4 with a different shape; add what the
+-- admin panel writes (src/store.js updateComplaintStatus).
+alter table public.complaints add column if not exists responded_by uuid references public.profiles(id) on delete set null;
+alter table public.complaints add column if not exists responded_at timestamptz;
+alter table public.complaints add column if not exists subject text;
+alter table public.complaints add column if not exists admin_response text;
+alter table public.complaints add column if not exists priority text default 'medium';
+
 create index if not exists complaints_student_idx on public.complaints (student_id);
 create index if not exists complaints_status_idx  on public.complaints (status);
 create index if not exists complaints_created_idx on public.complaints (created_at desc);
