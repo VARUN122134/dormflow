@@ -10,6 +10,22 @@ Chart.register(...registerables);
 import { loadCurrentUser } from './auth.js';
 import { registerRoute, initRouter } from './router.js';
 
+// Icon names show as words until the Material Icons font arrives. Hide the
+// icons for that moment instead of showing the text.
+const iconRoot = document.documentElement;
+iconRoot.classList.add('icons-loading');
+const showIcons = () => iconRoot.classList.remove('icons-loading');
+if (document.fonts && document.fonts.load) {
+  document.fonts
+    .load('24px "Material Icons Outlined"')
+    .then(() => document.fonts.ready)
+    .then(showIcons)
+    .catch(showIcons);
+  setTimeout(showIcons, 2000);
+} else {
+  showIcons();
+}
+
 import splashPage from './pages/splash.js';
 import loginPage from './pages/login.js';
 import registerPage from './pages/register.js';

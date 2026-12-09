@@ -2,6 +2,11 @@
    UCE IT Global Styles
    ======================================== */
 
+/* ---- Icon font load ---- */
+.icons-loading .material-icons-outlined {
+  opacity: 0;
+}
+
 /* ---- Reset ---- */
 *, *::before, *::after {
   box-sizing: border-box;
