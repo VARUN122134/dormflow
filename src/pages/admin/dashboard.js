@@ -27,7 +27,7 @@ export default async function adminDashboard(app) {
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:var(--space-sm);">
-        <span class="material-icons-outlined" style="color:var(--on-surface-variant);cursor:pointer;">notifications</span>
+        <span class="material-icons-outlined" style="color:var(--on-surface-variant);" title="Notifications">notifications</span>
         <div style="width:36px;height:36px;border-radius:50%;background:var(--primary-fixed);color:var(--primary-container);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;">${getInitials(user.name)}</div>
       </div>
     </header>
@@ -57,22 +57,22 @@ export default async function adminDashboard(app) {
         <div class="stat-card animate-fade-in">
           <div class="stat-value">${stats.totalUsers.toLocaleString()}</div>
           <div class="stat-label">Active Users</div>
-          <div class="stat-trend up">
-            <span class="material-icons-outlined" style="font-size:14px;">trending_up</span> +12%
-          </div>
-        </div>
-        <div class="stat-card animate-fade-in">
-          <div class="stat-value">${stats.systemUptime}</div>
-          <div class="stat-label">Uptime</div>
           <div class="stat-trend neutral">
-            <span class="material-icons-outlined" style="font-size:14px;">check_circle</span> OK
+            <span class="material-icons-outlined" style="font-size:14px;">badge</span> ${stats.totalStaff} staff
           </div>
         </div>
         <div class="stat-card animate-fade-in">
-          <div class="stat-value">${stats.avgResponseTime}</div>
-          <div class="stat-label">Latency</div>
-          <div class="stat-trend up">
-            <span class="material-icons-outlined" style="font-size:14px;">speed</span> Fast
+          <div class="stat-value">${stats.totalStudents.toLocaleString()}</div>
+          <div class="stat-label">Students</div>
+          <div class="stat-trend neutral">
+            <span class="material-icons-outlined" style="font-size:14px;">school</span> ${stats.totalLeaves} leaves
+          </div>
+        </div>
+        <div class="stat-card animate-fade-in">
+          <div class="stat-value">${stats.pendingLeaves.toLocaleString()}</div>
+          <div class="stat-label">Pending Requests</div>
+          <div class="stat-trend ${stats.pendingLeaves > 0 ? 'up' : 'neutral'}">
+            <span class="material-icons-outlined" style="font-size:14px;">${stats.pendingLeaves > 0 ? 'pending_actions' : 'check_circle'}</span> ${stats.pendingLeaves > 0 ? 'Needs action' : 'All clear'}
           </div>
         </div>
       </div>
@@ -167,7 +167,7 @@ export default async function adminDashboard(app) {
           legend: { position: 'bottom', labels: { font: { family: 'Inter', size: 12 }, usePointStyle: true } },
         },
         scales: {
-          y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { font: { family: 'Inter', size: 11 } } },
+          y: { beginAtZero: true, precision: 0, grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { font: { family: 'Inter', size: 11 }, precision: 0 } },
           x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 11 } } },
         },
       },

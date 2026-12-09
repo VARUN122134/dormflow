@@ -405,8 +405,6 @@ export async function getSystemStats() {
     totalStaff:       u.filter(x => x.role !== 'student').length,
     totalLeaves:      l.length,
     pendingLeaves:    l.filter(x => x.approval_status === 'Pending').length,
-    systemUptime:     '99.9%',
-    avgResponseTime:  '14ms',
   };
 }
 

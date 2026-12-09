@@ -65,8 +65,13 @@ export function startScanner(containerId, onScanSuccess) {
 }
 
 export function stopScanner(scanner) {
-  if (scanner) {
-    scanner.stop().catch(() => {});
+  if (!scanner) return;
+  try {
+    // html5-qrcode throws a plain error when the scanner is not running.
+    const result = scanner.stop();
+    if (result && typeof result.catch === 'function') result.catch(() => {});
+  } catch {
+    // Scanner was already stopped or never started.
   }
 }
 
