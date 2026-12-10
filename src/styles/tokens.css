@@ -1,106 +1,118 @@
 /* ========================================
-   UCE IT Design Tokens
-   Sourced from Stitch Design System
+   UCE IT Design Tokens — "Future" theme
+   Fresh, bright, fast. Every old token name
+   is kept so no page markup has to change.
    ======================================== */
 
 :root {
-  /* ---- Primary ---- */
-  --primary: #003fb1;
-  --primary-container: #1a56db;
+  /* ---- Brand ---- */
+  --primary: #4a2be0;
+  --primary-container: #5b3df5;
   --on-primary: #ffffff;
-  --on-primary-container: #d4dcff;
-  --inverse-primary: #b5c4ff;
-  --primary-fixed: #dbe1ff;
-  --primary-fixed-dim: #b5c4ff;
-  --on-primary-fixed: #00174d;
-  --on-primary-fixed-variant: #003dab;
+  --on-primary-container: #eae6ff;
+  --inverse-primary: #c7bcff;
+  --primary-fixed: #ece9ff;
+  --primary-fixed-dim: #c9bfff;
+  --on-primary-fixed: #1a1050;
+  --on-primary-fixed-variant: #4630d8;
 
-  /* ---- Secondary ---- */
-  --secondary: #555f6d;
-  --secondary-container: #d6e0f1;
+  /* ---- Accents ---- */
+  --accent: #0aa8ff;
+  --accent-2: #06d6a0;
+  --accent-3: #ff8a3d;
+  --accent-4: #ff4d8d;
+  --brand-gradient: linear-gradient(135deg, #6d5cff 0%, #5b3df5 42%, #0aa8ff 100%);
+  --brand-gradient-soft: linear-gradient(135deg, #f0edff 0%, #eef7ff 100%);
+  --mint-gradient: linear-gradient(135deg, #06d6a0, #0aa8ff);
+  --warm-gradient: linear-gradient(135deg, #ffb020, #ff6b6b);
+
+  /* ---- Secondary / Tertiary (kept) ---- */
+  --secondary: #5b6480;
+  --secondary-container: #e8ecf8;
   --on-secondary: #ffffff;
-  --on-secondary-container: #596372;
-  --secondary-fixed: #d9e3f4;
-  --secondary-fixed-dim: #bdc7d8;
-  --on-secondary-fixed: #121c28;
-  --on-secondary-fixed-variant: #3e4755;
+  --on-secondary-container: #4b5471;
+  --secondary-fixed: #e4e9f9;
+  --secondary-fixed-dim: #c6cde4;
+  --on-secondary-fixed: #111633;
+  --on-secondary-fixed-variant: #414a68;
 
-  /* ---- Tertiary ---- */
-  --tertiary: #852b00;
-  --tertiary-container: #ad3b00;
+  --tertiary: #b8430f;
+  --tertiary-container: #ff7a3d;
   --on-tertiary: #ffffff;
-  --on-tertiary-container: #ffd4c5;
-  --tertiary-fixed: #ffdbcf;
-  --tertiary-fixed-dim: #ffb59a;
-  --on-tertiary-fixed: #380d00;
-  --on-tertiary-fixed-variant: #802a00;
+  --on-tertiary-container: #ffe6da;
+  --tertiary-fixed: #ffe3d6;
+  --tertiary-fixed-dim: #ffbfa3;
+  --on-tertiary-fixed: #3a1200;
+  --on-tertiary-fixed-variant: #8a2f00;
 
   /* ---- Error ---- */
-  --error: #ba1a1a;
-  --error-container: #ffdad6;
+  --error: #e01b3c;
+  --error-container: #ffe4e8;
   --on-error: #ffffff;
-  --on-error-container: #93000a;
+  --on-error-container: #a30014;
 
-  /* ---- Surface ---- */
-  --surface: #f8f9fa;
-  --surface-dim: #d9dadb;
-  --surface-bright: #f8f9fa;
+  /* ---- Surfaces ---- */
+  --surface: #f5f6fc;
+  --surface-dim: #e4e6f2;
+  --surface-bright: #ffffff;
   --surface-container-lowest: #ffffff;
-  --surface-container-low: #f3f4f5;
-  --surface-container: #edeeef;
-  --surface-container-high: #e7e8e9;
-  --surface-container-highest: #e1e3e4;
-  --surface-variant: #e1e3e4;
-  --surface-tint: #1353d8;
+  --surface-container-low: #fafbff;
+  --surface-container: #f1f3fb;
+  --surface-container-high: #e9ecf7;
+  --surface-container-highest: #e2e6f4;
+  --surface-variant: #e9ecf7;
+  --surface-tint: #5b3df5;
+  --surface-glass: rgba(255, 255, 255, 0.82);
 
-  /* ---- On Surface ---- */
-  --on-surface: #191c1d;
-  --on-surface-variant: #434654;
-  --inverse-surface: #2e3132;
-  --inverse-on-surface: #f0f1f2;
+  /* ---- Ink ---- */
+  --on-surface: #10142e;
+  --on-surface-variant: #5a6382;
+  --inverse-surface: #171c38;
+  --inverse-on-surface: #f2f3fb;
 
-  /* ---- Outline ---- */
-  --outline: #737686;
-  --outline-variant: #c3c5d7;
+  /* ---- Lines ---- */
+  --outline: #8b93ad;
+  --outline-variant: #dfe3f1;
+  --line: #eaedf8;
 
   /* ---- Background ---- */
-  --background: #f8f9fa;
-  --on-background: #191c1d;
+  --background: #f5f6fc;
+  --on-background: #10142e;
 
-  /* ---- Semantic Status Colors ---- */
-  --status-success: #16a34a;
-  --status-success-bg: #dcfce7;
-  --status-success-text: #166534;
+  /* ---- Status ---- */
+  --status-success: #05a06b;
+  --status-success-bg: #defaf0;
+  --status-success-text: #046a48;
   --status-warning: #d97706;
-  --status-warning-bg: #fef3c7;
-  --status-warning-text: #92400e;
-  --status-danger: #dc2626;
-  --status-danger-bg: #fee2e2;
-  --status-danger-text: #991b1b;
-  --status-info: #2563eb;
-  --status-info-bg: #dbeafe;
-  --status-info-text: #1e40af;
+  --status-warning-bg: #fff3d6;
+  --status-warning-text: #92500a;
+  --status-danger: #e01b3c;
+  --status-danger-bg: #ffe4e8;
+  --status-danger-text: #a30014;
+  --status-info: #0b6bff;
+  --status-info-bg: #e3efff;
+  --status-info-text: #0a4bc0;
 
-  /* ---- Typography ---- */
+  /* ---- Type ---- */
   --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   --headline-lg-size: 30px;
-  --headline-lg-weight: 700;
-  --headline-lg-line: 38px;
-  --headline-lg-letter: -0.02em;
+  --headline-lg-weight: 800;
+  --headline-lg-line: 36px;
+  --headline-lg-letter: -0.03em;
 
-  --headline-lg-mobile-size: 24px;
-  --headline-lg-mobile-weight: 700;
-  --headline-lg-mobile-line: 32px;
-  --headline-lg-mobile-letter: -0.01em;
+  --headline-lg-mobile-size: 25px;
+  --headline-lg-mobile-weight: 800;
+  --headline-lg-mobile-line: 31px;
+  --headline-lg-mobile-letter: -0.028em;
 
-  --headline-md-size: 20px;
-  --headline-md-weight: 600;
-  --headline-md-line: 28px;
+  --headline-md-size: 19px;
+  --headline-md-weight: 700;
+  --headline-md-line: 26px;
 
-  --headline-sm-size: 16px;
-  --headline-sm-weight: 600;
-  --headline-sm-line: 24px;
+  --headline-sm-size: 15px;
+  --headline-sm-weight: 650;
+  --headline-sm-line: 22px;
 
   --body-lg-size: 16px;
   --body-lg-weight: 400;
@@ -108,18 +120,18 @@
 
   --body-md-size: 14px;
   --body-md-weight: 400;
-  --body-md-line: 20px;
+  --body-md-line: 21px;
 
   --label-md-size: 12px;
-  --label-md-weight: 600;
+  --label-md-weight: 700;
   --label-md-line: 16px;
-  --label-md-letter: 0.05em;
+  --label-md-letter: 0.02em;
 
   --label-sm-size: 11px;
   --label-sm-weight: 500;
-  --label-sm-line: 14px;
+  --label-sm-line: 15px;
 
-  /* ---- Spacing ---- */
+  /* ---- Space ---- */
   --space-base: 4px;
   --space-xs: 4px;
   --space-sm: 8px;
@@ -131,34 +143,36 @@
   --margin-desktop: 48px;
   --gutter: 16px;
 
-  /* ---- Border Radius ---- */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  /* ---- Radius ---- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
   --radius-full: 9999px;
 
-  /* ---- Elevation / Shadows ---- */
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.06), 0 2px 4px -2px rgba(0,0,0,0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.06);
-  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.06);
-  --shadow-primary: 0 4px 12px rgba(26, 86, 219, 0.15);
-  --shadow-inner: inset 0 2px 4px rgba(0,0,0,0.04);
+  /* ---- Elevation ---- */
+  --shadow-sm: 0 1px 2px rgba(16, 20, 46, 0.06);
+  --shadow-md: 0 6px 18px -8px rgba(16, 20, 46, 0.18), 0 1px 3px rgba(16, 20, 46, 0.04);
+  --shadow-lg: 0 18px 40px -22px rgba(28, 24, 92, 0.35), 0 2px 8px rgba(16, 20, 46, 0.05);
+  --shadow-xl: 0 28px 60px -28px rgba(28, 24, 92, 0.45);
+  --shadow-primary: 0 12px 24px -12px rgba(91, 61, 245, 0.55);
+  --shadow-inner: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 
-  /* ---- Transitions ---- */
-  --transition-fast: 150ms ease;
-  --transition-normal: 250ms ease;
-  --transition-slow: 350ms ease;
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 0.9, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+  --transition-fast: 130ms var(--ease-out);
+  --transition-normal: 220ms var(--ease-out);
+  --transition-slow: 340ms var(--ease-out);
 
-  /* ---- Z-index ---- */
+  /* ---- Layers ---- */
   --z-nav: 100;
   --z-modal-backdrop: 200;
   --z-modal: 300;
   --z-toast: 400;
 }
 
-/* ---- Material Icons Outlined (bundled via @fontsource) ---- */
+/* ---- Icons ---- */
 .material-icons-outlined {
   font-family: 'Material Icons Outlined';
   font-weight: normal;

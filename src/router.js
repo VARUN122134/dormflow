@@ -117,6 +117,12 @@ export async function handleRoute() {
     // Support both sync and async page handlers
     const cleanup = result instanceof Promise ? await result : result;
     if (typeof cleanup === 'function') currentCleanup = cleanup;
+
+    // Start every screen at the top and fade it in.
+    window.scrollTo(0, 0);
+    app.classList.remove('route-in');
+    void app.offsetWidth;
+    app.classList.add('route-in');
   } else {
     navigate(user ? getHomeRoute(user.role) : '#/splash');
   }
