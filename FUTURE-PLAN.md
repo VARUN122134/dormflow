@@ -65,6 +65,29 @@ Use this branch to try future work without touching the app that is live now.
 2. The test space choice in phase 1: a new Supabase project, or the live one.
 3. Any rule that must not change (for example: the login method, the role names).
 
+## 4a. Where we stopped (10 December 2026, paused)
+
+The UI redesign is done on this branch and tested in the browser.
+
+- Commit `f6642ce` holds the new look. The old look is `8b4d57c`.
+- Files changed: `index.html`, `src/styles/tokens.css`, `global.css`,
+  `components.css`, new `future.css`, and `src/router.js` (fade and top of page).
+- Build passes. No console errors on the gate, student and admin routes.
+- Nothing is merged, pushed, published or rebuilt as an APK.
+
+### To resume
+
+1. `git checkout future`
+2. `npm run dev`
+3. Open http://127.0.0.1:5173
+
+### Open items when we start again
+
+- Restyle the admin sidebar menus (still the old plain list).
+- Look at the mobile keyboard over the login form and the apply form.
+- Measure the real speed on a phone, then report a number.
+- Rebuild the APK and the web bundle only after you say "merge".
+
 ## 5. Safety checklist (run before any publish)
 
 - [ ] `git branch --show-current` shows `future`.
