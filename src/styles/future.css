@@ -1,0 +1,336 @@
+/* ========================================
+   UCE IT — "Future" skin, page blocks
+   Loaded last. Restyles the page-specific
+   blocks without touching any markup.
+   ======================================== */
+
+/* ---------------- Route change ---------------- */
+#app.route-in { animation: routeIn 0.22s var(--ease-out) both; }
+@keyframes routeIn {
+  from { opacity: 0.6; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------------- Top bars ---------------- */
+.stitch-header {
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  border-bottom: 1px solid rgba(228, 231, 244, 0.85);
+  padding: 12px var(--margin-mobile);
+}
+.stitch-brand {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.stitch-avatar-sm {
+  background: var(--brand-gradient);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 6px 14px -8px rgba(91, 61, 245, 0.8);
+}
+.icon-btn { border-radius: 12px; }
+.icon-btn:hover { background: var(--surface-container); }
+.icon-btn-sm { border-radius: 11px; background: var(--primary-fixed); }
+
+/* ---------------- Student dashboard greeting ---------------- */
+.welcome-section {
+  position: relative;
+  margin: 14px var(--margin-mobile) 16px;
+  padding: 20px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--brand-gradient);
+  color: #fff;
+  overflow: hidden;
+  box-shadow: 0 18px 34px -22px rgba(59, 31, 214, 0.85);
+}
+.welcome-section::after {
+  content: '';
+  position: absolute;
+  right: -40px;
+  top: -60px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.28), transparent 68%);
+  pointer-events: none;
+}
+.welcome-name {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #fff;
+  margin-bottom: 3px;
+  position: relative;
+  z-index: 1;
+}
+.welcome-meta {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.86);
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------------- Section rows ---------------- */
+.section-row { margin-bottom: 10px; }
+.section-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--on-surface);
+}
+
+/* ---------------- Active leave ---------------- */
+.active-leave-card {
+  background: var(--surface-container-lowest);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 14px 12px 14px 0;
+  box-shadow: 0 6px 20px -16px rgba(28, 24, 92, 0.6);
+}
+.active-leave-accent { background: var(--brand-gradient); border-radius: 4px 0 0 4px; }
+.active-leave-type { font-size: 14.5px; font-weight: 750; }
+.active-leave-dates { font-size: 12.5px; color: var(--on-surface-variant); }
+.active-leave-status { font-size: 11.5px; color: var(--status-success-text); font-weight: 600; }
+.active-leave-empty {
+  padding: 16px;
+  color: var(--on-surface-variant);
+  border-style: dashed;
+  box-shadow: none;
+}
+.active-leave-empty::before { display: none; }
+.active-leave-empty .material-icons-outlined { color: var(--outline); }
+
+/* ---------------- Stat boxes ---------------- */
+.stats-row { gap: 10px; margin-bottom: 18px; }
+.stat-box {
+  background: var(--surface-container-lowest);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 16px 14px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(16, 20, 46, 0.04);
+}
+.stat-box::after {
+  content: '';
+  position: absolute;
+  right: -20px;
+  top: -24px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(91, 61, 245, 0.14), transparent 70%);
+}
+.stat-box-value {
+  font-size: 26px;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.stat-box-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  margin-top: 6px;
+}
+.stat-box-sub { font-size: 11px; color: var(--outline); margin-top: 1px; }
+
+/* ---------------- Activity list ---------------- */
+.activity-list {
+  background: var(--surface-container-lowest);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 4px 14px;
+  box-shadow: 0 1px 2px rgba(16, 20, 46, 0.04);
+}
+.activity-row { padding: 12px 0; }
+.activity-icon-circle { border-radius: 12px; }
+.activity-title { font-size: 13.5px; font-weight: 700; }
+
+/* ---------------- History cards ---------------- */
+.history-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 15px 14px 15px 18px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 2px rgba(16, 20, 46, 0.04);
+  transition: box-shadow var(--transition-normal), transform var(--transition-normal);
+}
+.history-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.history-card::before { border-radius: 0 4px 4px 0; top: 12px; bottom: 12px; }
+.history-card-dates { font-size: 15px; font-weight: 750; letter-spacing: -0.01em; }
+.history-card-type { font-size: 12.5px; }
+
+/* ---------------- Policy / info cards ---------------- */
+.policy-card {
+  background: var(--brand-gradient-soft);
+  border: 1px solid var(--primary-fixed);
+  border-radius: var(--radius-lg);
+  padding: 15px 16px;
+}
+.policy-card-title {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary-container);
+  margin-bottom: 8px;
+}
+
+/* ---------------- Profile ---------------- */
+.profile-avatar-large {
+  background: var(--brand-gradient);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 16px 32px -20px rgba(59, 31, 214, 0.9);
+  border-radius: 28px;
+}
+.profile-name { font-size: 21px; font-weight: 800; letter-spacing: -0.03em; }
+.profile-location { font-size: 12.5px; }
+.profile-section-title {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  border-bottom: 1px solid var(--line);
+}
+.profile-field { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.profile-field:last-child { border-bottom: none; }
+.profile-field-value { font-weight: 650; text-align: right; word-break: break-word; }
+
+/* ---------------- Outpass ---------------- */
+.outpass-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(420px 200px at 50% -10%, rgba(91, 61, 245, 0.1), transparent 70%),
+    var(--surface-container-lowest);
+}
+.outpass-qr-wrapper {
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--primary-fixed);
+  box-shadow: 0 12px 30px -20px rgba(28, 24, 92, 0.8);
+}
+.outpass-detail-row { border-bottom: 1px dashed var(--line); }
+
+/* ---------------- Login ---------------- */
+.login-root { background: var(--surface); }
+.login-hero {
+  position: relative;
+  background: var(--brand-gradient);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  padding: 54px var(--margin-mobile) 36px;
+  overflow: hidden;
+}
+.login-hero::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -90px;
+  width: 260px;
+  height: 200px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.24), transparent 70%);
+  pointer-events: none;
+}
+.login-emblem {
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow: 0 18px 34px -22px rgba(0, 0, 0, 0.8);
+  position: relative;
+  z-index: 1;
+}
+.login-title { font-size: 27px; font-weight: 850; letter-spacing: -0.035em; position: relative; z-index: 1; }
+.login-subtitle { font-size: 13px; color: rgba(255, 255, 255, 0.9); position: relative; z-index: 1; }
+.login-card { background: transparent; padding-top: 22px; }
+.role-tabs {
+  background: var(--surface-container);
+  border-radius: var(--radius-full);
+  padding: 4px;
+}
+.role-tab { border-radius: var(--radius-full); font-weight: 700; }
+.role-tab.active {
+  background: var(--brand-gradient);
+  color: #fff;
+  box-shadow: 0 8px 18px -12px rgba(59, 31, 214, 0.9);
+}
+.demo-creds-panel { border-radius: var(--radius-md); border-color: var(--line); }
+
+/* ---------------- Gate ---------------- */
+.gate-header {
+  background: linear-gradient(150deg, #10142e, #241a63 60%, #2b1e88);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+}
+.gate-header h1 { font-weight: 800; letter-spacing: -0.03em; }
+
+/* ---------------- Admin blocks ---------------- */
+.chart-container {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 2px rgba(16, 20, 46, 0.04);
+}
+/* Compact action buttons so the row stays one card high */
+.user-card-actions {
+  flex-direction: row !important;
+  gap: 2px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.user-card-actions .btn {
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  border-radius: 10px;
+}
+.user-card-actions .btn .material-icons-outlined { font-size: 17px; }
+
+.action-card {
+  background: var(--surface-container-lowest);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 2px rgba(16, 20, 46, 0.04);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+.action-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.action-card:active { transform: scale(0.985); }
+.action-avatar, .action-name { font-weight: 750; }
+
+/* ---------------- FAB ---------------- */
+.fab {
+  background: var(--brand-gradient);
+  box-shadow: 0 16px 32px -14px rgba(59, 31, 214, 0.9);
+  border-radius: 20px;
+}
+.fab:hover { transform: translateY(-2px) scale(1.03); }
+
+/* ---------------- Small helpers ---------------- */
+.btn-outline-danger { border-width: 1.5px; border-radius: var(--radius-md); }
+.badge-urgent { border-radius: var(--radius-full); font-weight: 800; }
+.poll-option {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--surface-container-lowest);
+}
+.poll-option-bar { background: var(--brand-gradient); }
+.meal-tabs { gap: 6px; }
+
+/* Keep the floating bottom nav clear of the page content */
+.page-student, .page-warden { padding-top: 0; padding-bottom: 120px; }
