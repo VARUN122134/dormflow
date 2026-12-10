@@ -67,16 +67,14 @@ Use this branch to try future work without touching the app that is live now.
 
 ## 4a. Where we stopped (10 December 2026, paused)
 
-The UI redesign is done on this branch and tested in the browser. The look was
-changed again to a sea green / sky blue theme, with a new launch screen.
+The UI redesign is done on this branch and tested in the browser. The look is
+the violet theme from `f6642ce` (the sea green theme was tried and reverted).
 
-- Commit `073fa00` holds the latest look (sea green theme + new splash screen).
-  The earlier look is `f6642ce` (violet theme). The old look is `8b4d57c`.
+- Commit `f6642ce` holds the current look (violet theme). The old look is
+  `8b4d57c`.
 - Files changed: `index.html`, `src/styles/tokens.css`, `global.css`,
-  `components.css`, `future.css`, and `src/router.js` (fade and top of page).
-  `src/pages/splash.js` markup is unchanged; the splash style lives in
-  `future.css`.
-- Build passes. No console errors on the splash, login and student screens.
+  `components.css`, new `future.css`, and `src/router.js` (fade and top of page).
+- Build passes. No console errors on the gate, student and admin routes.
 - Nothing is merged, pushed, published or rebuilt as an APK.
 
 ### To resume
