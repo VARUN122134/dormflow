@@ -24,6 +24,7 @@ body {
   color: var(--on-surface);
   background-color: var(--background);
   min-height: 100vh;
+  min-height: 100dvh;
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
 }
@@ -44,6 +45,7 @@ body::before {
 #app {
   width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   max-width: 480px;
   margin: 0 auto;
   position: relative;

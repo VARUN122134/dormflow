@@ -5,6 +5,7 @@
 /* ---- Splash Screen ---- */
 .splash-screen {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -94,6 +95,7 @@
 /* ---- Login / Register ---- */
 .auth-screen {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   background: var(--surface);
@@ -455,6 +457,7 @@
 /* ---- Login: Dark Hero ---- */
 .login-root {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   background: var(--surface);
@@ -591,12 +594,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px var(--margin-mobile);
-  background: var(--surface-container-lowest);
+  padding: calc(12px + env(safe-area-inset-top)) var(--margin-mobile) 12px;
+  background: #F8FAFC;
   border-bottom: 1px solid var(--surface-container-high);
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 100;
 }
 .stitch-header-left {
   display: flex;

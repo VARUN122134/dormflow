@@ -505,8 +505,9 @@
 /* ---------------- Page layout ---------------- */
 .page {
   padding: var(--margin-mobile);
-  padding-bottom: 120px;
+  padding-bottom: calc(120px + env(safe-area-inset-bottom));
   min-height: 100vh;
+  min-height: 100dvh;
 }
 .page-header {
   display: flex;
