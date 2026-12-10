@@ -281,6 +281,16 @@
     .rv{opacity:1;transform:none}
     .phone{transform:none}
   }
+
+  /* ---------- floating team button ---------- */
+  .floating-team-btn{position:fixed;bottom:20px;right:20px;z-index:70;display:inline-flex;align-items:center;gap:8px;
+    padding:12px 18px;border-radius:999px;border:0;cursor:pointer;color:#fff;font:inherit;font-weight:700;font-size:.86rem;
+    background:linear-gradient(135deg,#a78bfa,#3b82f6);box-shadow:0 12px 30px -8px rgba(167,139,250,.6);
+    transition:transform .18s var(--ease),box-shadow .25s var(--ease);-webkit-tap-highlight-color:transparent}
+  .floating-team-btn:hover{transform:translateY(-2px);box-shadow:0 16px 38px -8px rgba(167,139,250,.75)}
+  .floating-team-btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+  @media(max-width:560px){.floating-team-btn{bottom:88px;right:14px;padding:10px 14px;font-size:.8rem}}
+
 </style>
 </head>
 <body>
@@ -622,6 +632,24 @@
       </div>
     </div>
   </section>
+
+  <!-- JOIN TEAM -->
+  <section class="join-team" aria-label="Join MooN Software Solutions" style="padding:40px 0 60px">
+    <div class="wrap">
+      <div style="max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:32px;display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+        <div style="width:72px;height:72px;border-radius:14px;background:#fff;display:grid;place-items:center;flex-shrink:0">
+          <img src="moon-logo.png" alt="MooN Software Solutions" width="64" height="64" style="object-fit:contain" />
+        </div>
+        <div style="flex:1;min-width:200px">
+          <p style="font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#93c5fd;margin-bottom:4px">MooN Software Solutions</p>
+          <h2 style="font-size:1.2rem;font-weight:800;margin-bottom:6px">Want to join our team?</h2>
+          <p style="font-size:.85rem;color:var(--muted);line-height:1.6;margin-bottom:14px">We look for developers, designers and testers to build campus software. Say hello on Instagram.</p>
+          <a class="btn btn-primary btn-sm" href="https://www.instagram.com/moon_amudhan" target="_blank" rel="noopener noreferrer">Join on Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -654,6 +682,12 @@
     </div>
   </div>
 </footer>
+
+
+<button class="floating-team-btn" id="floatingTeamBtn" aria-label="Meet the team">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+  Meet the team
+</button>
 
 <div class="sticky-bar" id="stickyBar">
   <div class="meta"><b>UCE IT v3.0.9</b><span>Android • 5.5 MB</span></div>
@@ -756,6 +790,11 @@
     });
   });
 })();
+
+  /* floating meet the team button */
+  var ftb = document.getElementById('floatingTeamBtn');
+  if (ftb) ftb.addEventListener('click', function(){ var t = document.getElementById('team'); if (t) t.scrollIntoView({behavior:'smooth'}); });
+
 </script>
 </body>
 </html>
