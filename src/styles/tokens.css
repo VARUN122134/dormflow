@@ -1,50 +1,49 @@
 /* ========================================
    UCE IT Design Tokens — "Future" theme
-   Sea green and sky blue. Fresh, bright, fast.
-   Every old token name is kept so no page
-   markup has to change.
+   Fresh, bright, fast. Every old token name
+   is kept so no page markup has to change.
    ======================================== */
 
 :root {
   /* ---- Brand ---- */
-  --primary: #067a66;
-  --primary-container: #0d9488;
+  --primary: #4a2be0;
+  --primary-container: #5b3df5;
   --on-primary: #ffffff;
-  --on-primary-container: #dcfff7;
-  --inverse-primary: #94f5e2;
-  --primary-fixed: #d5f9ef;
-  --primary-fixed-dim: #a4f0dc;
-  --on-primary-fixed: #00382d;
-  --on-primary-fixed-variant: #04786a;
+  --on-primary-container: #eae6ff;
+  --inverse-primary: #c7bcff;
+  --primary-fixed: #ece9ff;
+  --primary-fixed-dim: #c9bfff;
+  --on-primary-fixed: #1a1050;
+  --on-primary-fixed-variant: #4630d8;
 
   /* ---- Accents ---- */
-  --accent: #0b6fa4;
-  --accent-2: #14b8a6;
-  --accent-3: #f59e0b;
-  --accent-4: #ec4899;
-  --brand-gradient: linear-gradient(135deg, #17c3a2 0%, #0d9488 46%, #0b6fa4 100%);
-  --brand-gradient-soft: linear-gradient(135deg, #e7fbf4 0%, #eef8ff 100%);
-  --mint-gradient: linear-gradient(135deg, #34d399, #0ea5e9);
-  --warm-gradient: linear-gradient(135deg, #ffb020, #f97316);
+  --accent: #0aa8ff;
+  --accent-2: #06d6a0;
+  --accent-3: #ff8a3d;
+  --accent-4: #ff4d8d;
+  --brand-gradient: linear-gradient(135deg, #6d5cff 0%, #5b3df5 42%, #0aa8ff 100%);
+  --brand-gradient-soft: linear-gradient(135deg, #f0edff 0%, #eef7ff 100%);
+  --mint-gradient: linear-gradient(135deg, #06d6a0, #0aa8ff);
+  --warm-gradient: linear-gradient(135deg, #ffb020, #ff6b6b);
 
   /* ---- Secondary / Tertiary (kept) ---- */
-  --secondary: #4e6a72;
-  --secondary-container: #e2f1ef;
+  --secondary: #5b6480;
+  --secondary-container: #e8ecf8;
   --on-secondary: #ffffff;
-  --on-secondary-container: #3e5d62;
-  --secondary-fixed: #dcf1ee;
-  --secondary-fixed-dim: #bcdcd6;
-  --on-secondary-fixed: #0b1f1c;
-  --on-secondary-fixed-variant: #3a565b;
+  --on-secondary-container: #4b5471;
+  --secondary-fixed: #e4e9f9;
+  --secondary-fixed-dim: #c6cde4;
+  --on-secondary-fixed: #111633;
+  --on-secondary-fixed-variant: #414a68;
 
-  --tertiary: #a8500b;
-  --tertiary-container: #f59e0b;
+  --tertiary: #b8430f;
+  --tertiary-container: #ff7a3d;
   --on-tertiary: #ffffff;
-  --on-tertiary-container: #fff1d9;
-  --tertiary-fixed: #ffeed3;
-  --tertiary-fixed-dim: #ffd39a;
-  --on-tertiary-fixed: #331a00;
-  --on-tertiary-fixed-variant: #8a4a00;
+  --on-tertiary-container: #ffe6da;
+  --tertiary-fixed: #ffe3d6;
+  --tertiary-fixed-dim: #ffbfa3;
+  --on-tertiary-fixed: #3a1200;
+  --on-tertiary-fixed-variant: #8a2f00;
 
   /* ---- Error ---- */
   --error: #e01b3c;
@@ -53,46 +52,46 @@
   --on-error-container: #a30014;
 
   /* ---- Surfaces ---- */
-  --surface: #f4faf8;
-  --surface-dim: #e2efe9;
+  --surface: #f5f6fc;
+  --surface-dim: #e4e6f2;
   --surface-bright: #ffffff;
   --surface-container-lowest: #ffffff;
-  --surface-container-low: #f9fdfb;
-  --surface-container: #eef7f3;
-  --surface-container-high: #e5f1ec;
-  --surface-container-highest: #dcebe5;
-  --surface-variant: #e5f1ec;
-  --surface-tint: #0d9488;
-  --surface-glass: rgba(255, 255, 255, 0.84);
+  --surface-container-low: #fafbff;
+  --surface-container: #f1f3fb;
+  --surface-container-high: #e9ecf7;
+  --surface-container-highest: #e2e6f4;
+  --surface-variant: #e9ecf7;
+  --surface-tint: #5b3df5;
+  --surface-glass: rgba(255, 255, 255, 0.82);
 
   /* ---- Ink ---- */
-  --on-surface: #08221d;
-  --on-surface-variant: #4f6a64;
-  --inverse-surface: #102923;
-  --inverse-on-surface: #eaf6f2;
+  --on-surface: #10142e;
+  --on-surface-variant: #5a6382;
+  --inverse-surface: #171c38;
+  --inverse-on-surface: #f2f3fb;
 
   /* ---- Lines ---- */
-  --outline: #7c948e;
-  --outline-variant: #d8e8e3;
-  --line: #e5f1ec;
+  --outline: #8b93ad;
+  --outline-variant: #dfe3f1;
+  --line: #eaedf8;
 
   /* ---- Background ---- */
-  --background: #f4faf8;
-  --on-background: #08221d;
+  --background: #f5f6fc;
+  --on-background: #10142e;
 
   /* ---- Status ---- */
-  --status-success: #059669;
-  --status-success-bg: #d9fbe8;
-  --status-success-text: #036b4d;
-  --status-warning: #c2740b;
+  --status-success: #05a06b;
+  --status-success-bg: #defaf0;
+  --status-success-text: #046a48;
+  --status-warning: #d97706;
   --status-warning-bg: #fff3d6;
-  --status-warning-text: #8a5108;
-  --status-danger: #dc1f3f;
+  --status-warning-text: #92500a;
+  --status-danger: #e01b3c;
   --status-danger-bg: #ffe4e8;
   --status-danger-text: #a30014;
-  --status-info: #0369a1;
-  --status-info-bg: #e0f2fe;
-  --status-info-text: #075985;
+  --status-info: #0b6bff;
+  --status-info-bg: #e3efff;
+  --status-info-text: #0a4bc0;
 
   /* ---- Type ---- */
   --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -152,11 +151,11 @@
   --radius-full: 9999px;
 
   /* ---- Elevation ---- */
-  --shadow-sm: 0 1px 2px rgba(8, 34, 29, 0.06);
-  --shadow-md: 0 6px 18px -8px rgba(8, 34, 29, 0.18), 0 1px 3px rgba(8, 34, 29, 0.04);
-  --shadow-lg: 0 18px 40px -22px rgba(5, 46, 38, 0.35), 0 2px 8px rgba(8, 34, 29, 0.05);
-  --shadow-xl: 0 28px 60px -28px rgba(5, 46, 38, 0.45);
-  --shadow-primary: 0 12px 24px -12px rgba(13, 148, 136, 0.5);
+  --shadow-sm: 0 1px 2px rgba(16, 20, 46, 0.06);
+  --shadow-md: 0 6px 18px -8px rgba(16, 20, 46, 0.18), 0 1px 3px rgba(16, 20, 46, 0.04);
+  --shadow-lg: 0 18px 40px -22px rgba(28, 24, 92, 0.35), 0 2px 8px rgba(16, 20, 46, 0.05);
+  --shadow-xl: 0 28px 60px -28px rgba(28, 24, 92, 0.45);
+  --shadow-primary: 0 12px 24px -12px rgba(91, 61, 245, 0.55);
   --shadow-inner: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 
   /* ---- Motion ---- */
