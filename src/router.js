@@ -47,6 +47,7 @@ const roleAccess = {
   '#/student': ['student'],
   '#/mess':    ['student', 'mess_incharge'],    // additionally requires isMessMember check
   '#/caretaker':  ['boys_caretaker', 'girls_caretaker'],
+  '#/hod':     ['hod'],
   '#/gate':    ['security', 'mess_incharge'],
   '#/admin':   ['admin'],
 };
@@ -59,6 +60,7 @@ function getHomeRoute(role) {
     security:     '#/gate/dashboard',
     admin:        '#/admin/dashboard',
     mess_incharge:'#/mess/dashboard',
+    hod:          '#/hod/dashboard',
   };
   return map[role] || '#/student/dashboard';
 }

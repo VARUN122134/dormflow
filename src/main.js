@@ -68,6 +68,11 @@ import caretakerAttendance from './pages/caretaker/attendance.js';
 import caretakerAutoAttendance from './pages/caretaker/auto-attendance.js';
 import { startAutoAttendanceScheduler, stopAutoAttendanceScheduler } from './auto-attendance-scheduler.js';
 
+import hodDashboard from './pages/hod/dashboard.js';
+import hodRequests from './pages/hod/requests.js';
+import hodStudents from './pages/hod/students.js';
+import hodProfile from './pages/hod/profile.js';
+
 import adminMess from './pages/admin/mess.js';
 import adminManage from './pages/admin/manage.js';
 import adminComplaints from './pages/admin/complaints.js';
@@ -106,6 +111,11 @@ registerRoute('#/caretaker/dashboard', caretakerDashboard);
 registerRoute('#/caretaker/requests', caretakerRequests);
 registerRoute('#/caretaker/residents', caretakerResidents);
 registerRoute('#/caretaker/profile', caretakerProfile);
+
+registerRoute('#/hod/dashboard', hodDashboard);
+registerRoute('#/hod/requests', hodRequests);
+registerRoute('#/hod/students', hodStudents);
+registerRoute('#/hod/profile', hodProfile);
 
 registerRoute('#/gate/dashboard', gateDashboard);
 registerRoute('#/gate/history', gateHistory);

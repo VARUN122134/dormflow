@@ -63,6 +63,11 @@ export default async function leaveHistoryPage(app) {
                   ${statusChip(outpass?.status === 'Completed' ? 'Completed' : l.approvalStatus)}
                 </div>
                 <div class="history-card-type">${l.type}</div>
+                <div style="margin-top:4px;font-size:11px;color:var(--on-surface-variant);">
+                  HOD: <strong>${escapeHtml(l.hodStatus || 'Pending')}</strong>${l.hodRemark ? ` — ${escapeHtml(l.hodRemark)}` : ''}
+                  ${l.approvalStatus === 'Pending' && l.hodStatus === 'Approved' ? ' • waiting for the caretaker' : ''}
+                  ${l.approvalStatus === 'Pending' && l.hodStatus !== 'Approved' ? ' • waiting for the HOD' : ''}
+                </div>
                 ${l.reason ? `<div class="body-md text-muted" style="margin-top:4px;font-size:12px;padding-left:var(--space-sm);">${l.reason.slice(0, 80)}${l.reason.length > 80 ? '...' : ''}</div>` : ''}
                 ${outpass && (outpass.status === 'Active' || outpass.status === 'Used') ? `
                   <a href="#/student/outpass" class="btn btn-ghost btn-sm" style="margin-top:var(--space-sm);padding-left:var(--space-sm);">

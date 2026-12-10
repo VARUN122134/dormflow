@@ -14,6 +14,10 @@ function normLeave(row) {
     approvedBy:       row.approved_by,
     approvedAt:       row.approved_at,
     rejectionReason:  row.rejection_reason,
+    hodStatus:        row.hod_status || 'Pending',
+    hodRemark:        row.hod_remark || '',
+    hodApprovedBy:    row.hod_approved_by,
+    hodApprovedAt:    row.hod_approved_at,
     createdAt:        row.created_at,
     student:          row.profiles ? normProfile(row.profiles) : undefined,
   };
@@ -94,6 +98,7 @@ export async function updateUser(id, updates) {
   if (updates.gender       !== undefined) patch.gender        = updates.gender;
   if (updates.avatarUrl    !== undefined) patch.avatar_url    = updates.avatarUrl;
   if (updates.isApproved   !== undefined) patch.is_approved   = updates.isApproved;
+  if (updates.role         !== undefined) patch.role          = updates.role;
 
   const { data, error } = await supabase.from('profiles').update(patch).eq('id', id).select().single();
   if (error) throw error;
@@ -196,6 +201,116 @@ export async function getLeavesByHostel(hostelType) {
 export async function getPendingLeavesByHostel(hostelType) {
   const leaves = await getLeavesByHostel(hostelType);
   return leaves.filter(l => l.approvalStatus === 'Pending');
+}
+
+/* ---------------- HOD (department head) ---------------- */
+
+export const DEPARTMENT_LIST = ['CSE', 'ECE', 'EEE', 'MECH', 'CIVIL'];
+
+export const DEPARTMENT_SHORT = {
+  CSE: 'CS', ECE: 'ECE', EEE: 'EEE', MECH: 'ME', CIVIL: 'CE',
+};
+
+export function departmentLabel(dept) {
+  if (!dept) return '—';
+  return DEPARTMENT_SHORT[dept] ? `${DEPARTMENT_SHORT[dept]} (${dept})` : dept;
+}
+
+export async function getDepartmentStudents(department) {
+  if (!department) return [];
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('*')
+    .eq('role', 'student')
+    .eq('department', department)
+    .order('name');
+  if (error) throw error;
+  return (data || []).map(normProfile);
+}
+
+export async function getLeavesByDepartment(department) {
+  const students = await getDepartmentStudents(department);
+  const ids = students.map(s => s.id);
+  if (!ids.length) return [];
+  const { data, error } = await supabase
+    .from('leaves')
+    .select('*, profiles!leaves_student_id_fkey(*)')
+    .in('student_id', ids)
+    .order('created_at', { ascending: false });
+  if (error) throw error;
+  return (data || []).map(normLeave);
+}
+
+export async function hodApproveLeave(leaveId, hodId) {
+  const { data, error } = await supabase.from('leaves').update({
+    hod_status:      'Approved',
+    hod_approved_by: hodId,
+    hod_approved_at: new Date().toISOString(),
+    hod_remark:      '',
+  }).eq('leave_id', leaveId).select().single();
+  if (error) throw error;
+  const actor = getCurrentUser();
+  if (actor) {
+    const leave = normLeave(data);
+    const student = await getUserById(leave.studentId);
+    logAudit('HOD_APPROVED', actor.id, 'leave', leaveId, `${student?.name || 'Student'}'s leave cleared by HOD ${actor.name}`);
+  }
+  return normLeave(data);
+}
+
+export async function hodRejectLeave(leaveId, hodId, reason = '') {
+  const { data, error } = await supabase.from('leaves').update({
+    hod_status:      'Rejected',
+    hod_approved_by: hodId,
+    hod_approved_at: new Date().toISOString(),
+    hod_remark:      reason || 'Rejected by HOD',
+    approval_status: 'Rejected',
+    approved_by:     hodId,
+    approved_at:     new Date().toISOString(),
+    rejection_reason: reason || 'Rejected by HOD',
+  }).eq('leave_id', leaveId).select().single();
+  if (error) throw error;
+  const actor = getCurrentUser();
+  if (actor) {
+    const leave = normLeave(data);
+    const student = await getUserById(leave.studentId);
+    logAudit('HOD_REJECTED', actor.id, 'leave', leaveId, `${student?.name || 'Student'}'s leave rejected by HOD ${actor.name}${reason ? ': ' + reason : ''}`);
+  }
+  return normLeave(data);
+}
+
+export async function getDepartmentSettings() {
+  const { data, error } = await supabase.from('department_settings').select('*');
+  if (error) throw error;
+  const map = {};
+  (data || []).forEach(row => { map[row.department] = !!row.special_period; });
+  return map;
+}
+
+export async function isSpecialPeriodOn(department) {
+  if (!department) return false;
+  const { data, error } = await supabase
+    .from('department_settings')
+    .select('special_period')
+    .eq('department', department)
+    .maybeSingle();
+  if (error || !data) return false;
+  return !!data.special_period;
+}
+
+export async function setSpecialPeriod(department, on) {
+  const user = getCurrentUser();
+  const { data, error } = await supabase.from('department_settings').update({
+    special_period: !!on,
+    updated_by:     user ? user.id : null,
+    updated_at:     new Date().toISOString(),
+  }).eq('department', department).select().single();
+  if (error) throw error;
+  if (user) {
+    logAudit('SPECIAL_PERIOD', user.id, 'department', null,
+      `${department} special period ${on ? 'started' : 'stopped'} by ${user.name}`);
+  }
+  return !!data.special_period;
 }
 
 export async function createLeave(leaveData) {

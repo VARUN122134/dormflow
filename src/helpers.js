@@ -148,6 +148,15 @@ export function caretakerNav(active) {
   ]);
 }
 
+export function hodNav(active) {
+  return renderBottomNav(active, [
+    { id: 'dashboard', icon: 'dashboard', label: 'Dashboard', route: '#/hod/dashboard' },
+    { id: 'requests', icon: 'event_available', label: 'Requests', route: '#/hod/requests' },
+    { id: 'students', icon: 'groups', label: 'Students', route: '#/hod/students' },
+    { id: 'profile', icon: 'person', label: 'Profile', route: '#/hod/profile' },
+  ]);
+}
+
 export function gateNav(active) {
   return renderBottomNav(active, [
     { id: 'scan', icon: 'qr_code_scanner', label: 'Scan', route: '#/gate/dashboard' },

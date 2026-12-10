@@ -3,7 +3,7 @@
    ======================================== */
 
 import { getCurrentUser } from '../../auth.js';
-import { getLeavesByHostel, approveLeave, rejectLeave } from '../../store.js';
+import { getLeavesByHostel, approveLeave, rejectLeave, getDepartmentSettings } from '../../store.js';
 import { caretakerNav, statusChip, formatDateRange, getInitials, showToast, showModal, renderPageHeader, renderAvatar, escapeHtml } from '../../helpers.js';
 
 export default async function caretakerRequests(app) {
@@ -18,6 +18,9 @@ export default async function caretakerRequests(app) {
 
   async function render() {
     let leaves = await getLeavesByHostel(hostelType);
+    let specialMap = {};
+    try { specialMap = await getDepartmentSettings(); } catch (_) { specialMap = {}; }
+    const needsHod = (l) => !!specialMap[l.student?.department] && l.hodStatus !== 'Approved';
 
     if (filter !== 'All') {
       leaves = leaves.filter(l => l.approvalStatus === filter);
@@ -71,6 +74,14 @@ export default async function caretakerRequests(app) {
                   ${formatDateRange(l.outDate, l.inDate)} • ${escapeHtml(l.type)}
                 </div>
                 ${l.reason ? `<div class="leave-card-reason">"${escapeHtml(l.reason)}"</div>` : ''}
+                ${l.student?.department ? `
+                  <div class="leave-card-meta" style="margin-top:6px;">
+                    <span class="chip ${l.hodStatus === 'Approved' ? 'chip-approved' : l.hodStatus === 'Rejected' ? 'chip-rejected' : 'chip-pending'}" style="font-size:10px;">
+                      HOD ${escapeHtml(l.hodStatus)}${specialMap[l.student.department] ? ' • special period' : ''}
+                    </span>
+                    ${l.hodRemark ? `<span style="margin-left:6px;">${escapeHtml(l.hodRemark)}</span>` : ''}
+                  </div>
+                ` : ''}
                 ${l.approvalStatus === 'Pending' ? `
                   ${student.guardianName ? `
                     <div class="leave-card-guardian">
@@ -80,7 +91,11 @@ export default async function caretakerRequests(app) {
                     </div>
                   ` : ''}
                   <div class="leave-card-actions">
-                    <button class="btn btn-success btn-sm" style="flex:1;" data-approve="${l.leaveId}">Approve</button>
+                    ${needsHod(l) ? `
+                      <button class="btn btn-ghost btn-sm" style="flex:1;" disabled title="The HOD must approve this leave first">Waiting for HOD</button>
+                    ` : `
+                      <button class="btn btn-success btn-sm" style="flex:1;" data-approve="${l.leaveId}">Approve</button>
+                    `}
                     <button class="btn btn-danger btn-sm" style="flex:1;" data-reject="${l.leaveId}">Reject</button>
                   </div>
                 ` : ''}
@@ -110,8 +125,12 @@ export default async function caretakerRequests(app) {
     document.querySelectorAll('[data-approve]').forEach(btn => {
       btn.addEventListener('click', () => {
         showModal('Approve Leave', 'Generate QR outpass for this student?', async () => {
-          await approveLeave(btn.dataset.approve, user.id);
-          showToast('Approved! QR generated.', 'success');
+          try {
+            await approveLeave(btn.dataset.approve, user.id);
+            showToast('Approved! QR generated.', 'success');
+          } catch (err) {
+            showToast(err.message || 'Could not approve this leave', 'error');
+          }
           await render();
         }, 'Approve', 'btn-success');
       });

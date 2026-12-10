@@ -1,5 +1,5 @@
 import { getCurrentUser } from '../../auth.js';
-import { getUsers, deleteUser, approveUser } from '../../store.js';
+import { getUsers, deleteUser, approveUser, updateUser } from '../../store.js';
 import { adminNav, statusChip, getInitials, showToast, showModal, renderPageHeader, renderAvatar, escapeHtml } from '../../helpers.js';
 import { supabase } from '../../supabase.js';
 
@@ -35,6 +35,8 @@ export default async function userManagement(app) {
       girls_caretaker: 'Girls Caretaker',
       security: 'Gate Security',
       admin: 'Admin',
+      mess_incharge: 'Mess Incharge',
+      hod: 'HOD',
     }[role] || role);
 
     app.innerHTML = `
@@ -70,7 +72,7 @@ export default async function userManagement(app) {
         </div>
 
         <div class="filter-tabs" id="roleFilters" style="margin-bottom:var(--space-md);">
-          ${['All', 'student', 'boys_caretaker', 'girls_caretaker', 'security', 'admin'].map(r => `
+          ${['All', 'student', 'hod', 'boys_caretaker', 'girls_caretaker', 'security', 'mess_incharge', 'admin'].map(r => `
             <button class="filter-tab ${roleFilter === r ? 'active' : ''}" data-role="${r}">
               ${r === 'All' ? 'All' : roleLabel(r)}
             </button>
@@ -89,6 +91,7 @@ export default async function userManagement(app) {
                 <div style="margin-top:4px;">
                   <span class="chip chip-info" style="font-size:10px;padding:2px 8px;">${roleLabel(u.role)}</span>
                   ${u.hostelType ? `<span class="chip chip-neutral" style="font-size:10px;padding:2px 8px;">${u.hostelType}</span>` : ''}
+                  ${u.department ? `<span class="chip chip-neutral" style="font-size:10px;padding:2px 8px;">${escapeHtml(u.department)}</span>` : ''}
                 </div>
               </div>
               <div class="user-card-actions" style="display:flex;gap:4px;flex-direction:column;">
@@ -98,6 +101,9 @@ export default async function userManagement(app) {
                   </button>
                 ` : ''}
                 ${u.id !== user.id ? `
+                  <button class="btn btn-icon btn-ghost" style="width:36px;height:36px;" data-edit-role="${u.id}" title="Change role">
+                    <span class="material-icons-outlined" style="font-size:18px;color:var(--on-surface-variant);">manage_accounts</span>
+                  </button>
                   <button class="btn btn-icon btn-ghost" style="width:36px;height:36px;" data-reset-pw="${u.id}" title="Reset password">
                     <span class="material-icons-outlined" style="font-size:18px;color:var(--primary);">lock_reset</span>
                   </button>
@@ -149,6 +155,68 @@ export default async function userManagement(app) {
           'Approve',
           'btn-success'
         );
+      });
+    });
+
+    document.querySelectorAll('[data-edit-role]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetUser = displayUsers.find(u => u.id === btn.dataset.editRole);
+        if (!targetUser) return;
+        const modal = document.createElement('div');
+        modal.className = 'modal-backdrop';
+        modal.innerHTML = `
+          <div class="modal">
+            <div class="modal-header">
+              <h3>Change role</h3>
+              <button class="btn btn-icon btn-ghost modal-close" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+              <p style="font-size:13px;margin-bottom:8px;">${escapeHtml(targetUser.name)}</p>
+              <div class="form-group">
+                <label class="form-label">Role</label>
+                <select class="form-select" id="editRoleSelect">
+                  ${[['student', 'Student'], ['hod', 'HOD (department head)'], ['boys_caretaker', 'Boys Caretaker'], ['girls_caretaker', 'Girls Caretaker'], ['security', 'Gate Security'], ['mess_incharge', 'Mess Incharge'], ['admin', 'Admin']].map(([v, t]) => `
+                    <option value="${v}" ${targetUser.role === v ? 'selected' : ''}>${t}</option>
+                  `).join('')}
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Department</label>
+                <select class="form-select" id="editDeptSelect">
+                  <option value="">None</option>
+                  ${['CSE', 'ECE', 'EEE', 'MECH', 'CIVIL'].map(d => `
+                    <option value="${d}" ${targetUser.department === d ? 'selected' : ''}>${d}</option>
+                  `).join('')}
+                </select>
+                <div style="font-size:11px;color:var(--on-surface-variant);margin-top:4px;">An HOD needs a department. Each department has one HOD.</div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-ghost modal-close">Cancel</button>
+              <button class="btn btn-primary" id="saveRoleBtn">Save</button>
+            </div>
+          </div>`;
+        document.body.appendChild(modal);
+        setTimeout(() => modal.classList.add('visible'), 10);
+        const close = () => { modal.classList.remove('visible'); setTimeout(() => modal.remove(), 200); };
+        modal.querySelectorAll('.modal-close').forEach(el => el.addEventListener('click', close));
+        modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+        modal.querySelector('#saveRoleBtn').addEventListener('click', async () => {
+          const role = modal.querySelector('#editRoleSelect').value;
+          const department = modal.querySelector('#editDeptSelect').value || null;
+          if (role === 'hod' && !department) { showToast('Choose a department for the HOD', 'error'); return; }
+          try {
+            await updateUser(targetUser.id, { role, department });
+            showToast('Role updated', 'success');
+            close();
+            await render();
+          } catch (err) {
+            const msg = (err.message || '').includes('profiles_one_hod_per_department')
+              ? 'This department already has an HOD.'
+              : err.message || 'Could not update the role';
+            showToast(msg, 'error');
+          }
+        });
       });
     });
 

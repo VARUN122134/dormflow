@@ -197,6 +197,7 @@ export function getHomeRoute(role) {
   if (role === 'security') return '#/gate/dashboard';
   if (role === 'mess_incharge') return '#/mess/dashboard';
   if (role === 'boys_caretaker' || role === 'girls_caretaker') return '#/caretaker/dashboard';
+  if (role === 'hod') return '#/hod/dashboard';
   return '#/student/dashboard';
 }
 

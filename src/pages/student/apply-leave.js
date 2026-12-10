@@ -3,13 +3,16 @@
    ======================================== */
 
 import { getCurrentUser } from '../../auth.js';
-import { createLeave } from '../../store.js';
+import { createLeave, isSpecialPeriodOn } from '../../store.js';
 import { navigate } from '../../router.js';
 import { studentNav, showToast, renderPageHeader } from '../../helpers.js';
 
-export default function applyLeavePage(app) {
+export default async function applyLeavePage(app) {
   const user = getCurrentUser();
   if (!user) return;
+
+  let special = false;
+  try { special = await isSpecialPeriodOn(user.department); } catch (_) { special = false; }
 
   // Get tomorrow's date as min
   const tomorrow = new Date();
@@ -44,6 +47,16 @@ export default function applyLeavePage(app) {
           Return by 9 PM
         </div>
       </div>
+
+      ${special ? `
+        <div class="policy-card animate-fade-in" style="border-color:var(--status-warning);margin-bottom:var(--space-md);">
+          <div class="policy-card-title">Special period is on</div>
+          <div class="policy-item">
+            <span class="material-icons-outlined">info</span>
+            Your HOD must approve this leave first. Then the caretaker approves it.
+          </div>
+        </div>
+      ` : ''}
 
       <!-- Leave Form -->
       <form id="leaveForm">
