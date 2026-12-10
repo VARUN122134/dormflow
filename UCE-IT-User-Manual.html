@@ -81,15 +81,16 @@
     <li>1. Introduction and roles <span>3</span></li>
     <li>2. Install and first login <span>4</span></li>
     <li>3. Student guide <span>5</span></li>
-    <li>4. Caretaker guide <span>8</span></li>
-    <li>5. Gate guide <span>10</span></li>
-    <li>6. Mess guide <span>11</span></li>
-    <li>7. Admin guide <span>12</span></li>
-    <li>8. How it works — flow charts <span>15</span></li>
-    <li>9. Role access matrix <span>19</span></li>
-    <li>10. Security and data <span>20</span></li>
-    <li>11. Troubleshooting <span>21</span></li>
-    <li>12. Support and credits <span>22</span></li>
+    <li>4. Caretaker guide <span>7</span></li>
+    <li>5. Gate guide <span>8</span></li>
+    <li>6. Mess guide <span>9</span></li>
+    <li>7. HOD guide <span>10</span></li>
+    <li>8. Admin guide <span>11</span></li>
+    <li>9. How it works — flow charts <span>12</span></li>
+    <li>10. Role access matrix <span>15</span></li>
+    <li>11. Security and data <span>16</span></li>
+    <li>12. Troubleshooting <span>17</span></li>
+    <li>13. Support and credits <span>18</span></li>
   </ul>
 </section>
 
@@ -112,6 +113,7 @@
     <tr><td><b>Student</b></td><td>Hostel residents</td><td>Apply for leave, check attendance, raise complaints, read notices, vote on polls, rate mess.</td></tr>
     <tr><td><b>Caretaker (Boys)</b></td><td>Boys hostel warden</td><td>Approve leaves, take attendance, read complaints, post notices.</td></tr>
     <tr><td><b>Caretaker (Girls)</b></td><td>Girls hostel warden</td><td>Same as above, for the girls hostel.</td></tr>
+    <tr><td><b>HOD</b></td><td>Head of one department: CS, ECE, EEE, ME or CE</td><td>Manage the students of the department. Clear or reject their leaves. Turn the special period on or off.</td></tr>
     <tr><td><b>Gate</b></td><td>Security guard</td><td>Scan QR outpasses, check students out and in.</td></tr>
     <tr><td><b>Mess</b></td><td>Mess in-charge</td><td>Post mess menus, read mess complaints.</td></tr>
     <tr><td><b>Admin</b></td><td>System owner</td><td>Manage users, roles, configuration and all records.</td></tr>
@@ -247,7 +249,33 @@
 
 <!-- 7 -->
 <section class="page">
-  <h1>7. Admin guide</h1>
+  <h1>7. HOD guide</h1>
+  <p>One HOD leads each department: CS (CSE), ECE, EEE, ME (MECH) and CE (CIVIL). The HOD sees only the students of their own department.</p>
+  <h3>Dashboard</h3>
+  <p>Shows the department, the student count and the leave counts: waiting for you, with the caretaker and approved.</p>
+  <h3>Special period switch</h3>
+  <p>Path: <span class="mono">Dashboard → Special period → Start</span>.</p>
+  <ul>
+    <li><b>Off</b> (default): the caretaker approves leaves directly. The HOD can still reject a request.</li>
+    <li><b>On</b>: a leave from your department waits for your approval. The caretaker can approve it only after you clear it. A student of another department is not affected.</li>
+    <li>Tap <b>Stop</b> to end the special period.</li>
+  </ul>
+  <h3>Leave requests</h3>
+  <p>Path: <span class="mono">Requests</span>. Tabs: Waiting, All, Cleared, Pending, Rejected.</p>
+  <ul>
+    <li><b>Approve</b> clears the request for the caretaker. The caretaker still issues the QR outpass.</li>
+    <li><b>Reject</b> asks for a short reason. The request becomes Rejected and the student sees the reason.</li>
+  </ul>
+  <h3>Students</h3>
+  <p>Path: <span class="mono">Students</span>. Search by name, register number or room. Filter by year. Tap the pencil to change the name, year, room or phone of a student.</p>
+  <h3>Profile</h3>
+  <p>See your details and change your password.</p>
+  <div class="callout">The rule is enforced on the server too. A caretaker approval that skips the HOD fails with the message "Special period is on for CSE. The HOD must approve this request first."</div>
+</section>
+
+<!-- 8 -->
+<section class="page">
+  <h1>8. Admin guide</h1>
   <h3>Dashboard</h3>
   <p>Live counts: total users, students, staff, pending leaves, open complaints. A chart shows leaves per day for the last 7 days.</p>
   <h3>User management</h3>
@@ -260,7 +288,7 @@
     <li>Delete a user: removes the account and its data.</li>
   </ul>
   <h3>Roles and access</h3>
-  <p>Roles are fixed: Student, Caretaker Boys, Caretaker Girls, Gate, Mess, Admin. Change a user role from the edit screen.</p>
+  <p>Roles are fixed: Student, HOD, Caretaker Boys, Caretaker Girls, Gate, Mess, Admin. To make a user an HOD, tap the role button on their row, choose <b>HOD (department head)</b> and choose the department. One HOD per department.</p>
   <h3>Configuration</h3>
   <p>Path: <span class="mono">Admin → Config</span>. Keys you can change:</p>
   <table>
@@ -287,8 +315,8 @@
 
 <!-- 8 flow charts -->
 <section class="page">
-  <h1>8. How it works — flow charts</h1>
-  <h3>8.1 System architecture</h3>
+  <h1>9. How it works — flow charts</h1>
+  <h3>9.1 System architecture</h3>
   <div class="diagram">
     <svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg">
       <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#2563eb"/></marker></defs>
@@ -332,7 +360,8 @@
     <div class="diagram-cap">Fig 1. System architecture.</div>
   </div>
 
-  <h3>8.2 Leave, outpass and gate flow</h3>
+  <h3>9.2 Leave, outpass and gate flow</h3>
+  <p class="small">When the special period is on for a department, the request passes the HOD before the caretaker. If the HOD rejects it, the request ends there.</p>
   <div class="diagram">
     <svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg">
       <defs><marker id="a2" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#2563eb"/></marker></defs>
@@ -380,8 +409,8 @@
 </section>
 
 <section class="page">
-  <h1>8. How it works — flow charts (cont.)</h1>
-  <h3>8.3 Attendance flow</h3>
+  <h1>9. How it works — flow charts (cont.)</h1>
+  <h3>9.3 Attendance flow</h3>
   <div class="diagram">
     <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg">
       <defs><marker id="a3" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 z" fill="#2563eb"/></marker></defs>
@@ -429,7 +458,7 @@
     <div class="diagram-cap">Fig 3. Attendance flow.</div>
   </div>
 
-  <h3>8.4 Data model (key tables)</h3>
+  <h3>9.4 Data model (key tables)</h3>
   <div class="diagram">
     <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg">
       <!-- users -->
@@ -495,7 +524,7 @@
 
 <!-- 9 -->
 <section class="page">
-  <h1>9. Role access matrix</h1>
+  <h1>10. Role access matrix</h1>
   <table>
     <tr><th>Screen</th><th>Student</th><th>Caretaker B</th><th>Caretaker G</th><th>Gate</th><th>Mess</th><th>Admin</th></tr>
     <tr><td>Dashboard</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
@@ -515,11 +544,12 @@
     <tr><td>Configuration</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✔</td></tr>
   </table>
   <p class="small">The database enforces the same rules with Row Level Security. The app UI only hides screens; the server blocks any direct call.</p>
+  <div class="callout"><b>HOD:</b> sees only the students of their department. Clears or rejects their leaves and turns the special period on or off. An HOD does not mark attendance and does not post notices.</div>
 </section>
 
 <!-- 10 -->
 <section class="page">
-  <h1>10. Security and data</h1>
+  <h1>11. Security and data</h1>
   <ul>
     <li><b>Login</b>: email or registration number + password. Passwords are hashed by Supabase Auth.</li>
     <li><b>Session</b>: stored in the browser or app. Logs out on close if you choose.</li>
@@ -533,7 +563,7 @@
 
 <!-- 11 -->
 <section class="page">
-  <h1>11. Troubleshooting</h1>
+  <h1>12. Troubleshooting</h1>
   <table>
     <tr><th>Problem</th><th>Fix</th></tr>
     <tr><td>Cannot log in</td><td>Check the registration number or email. Use Forgot password. Caps lock.</td></tr>
@@ -549,7 +579,7 @@
 
 <!-- 12 -->
 <section class="page">
-  <h1>12. Support and credits</h1>
+  <h1>13. Support and credits</h1>
   <h3>Support</h3>
   <ul>
     <li>Email: <b>varunc122134@gmail.com</b></li>
