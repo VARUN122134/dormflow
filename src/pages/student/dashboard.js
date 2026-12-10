@@ -56,7 +56,7 @@ export default async function studentDashboard(app) {
       </div>
     </header>
 
-    <div class="notif-panel" id="notifPanel" style="display:none;position:absolute;top:56px;right:12px;left:12px;background:var(--surface);border:1px solid var(--surface-variant);border-radius:var(--radius-lg);box-shadow:0 8px 32px rgba(0,0,0,0.15);z-index:100;max-height:60vh;overflow-y:auto;">
+    <div class="notif-panel" id="notifPanel" style="display:none;position:absolute;top:calc(64px + env(safe-area-inset-top));right:12px;left:12px;background:var(--surface);border:1px solid var(--surface-variant);border-radius:var(--radius-lg);box-shadow:0 8px 32px rgba(0,0,0,0.15);z-index:100;max-height:60vh;overflow-y:auto;">
       <div style="padding:12px 16px;border-bottom:1px solid var(--surface-variant);font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;">
         <span class="material-icons-outlined" style="font-size:18px;">notifications</span>
         Notifications
