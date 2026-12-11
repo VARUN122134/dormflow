@@ -1,4 +1,7 @@
 -- =========================================================================
+-- TEST ACCOUNTS FOR DEVELOPMENT ONLY. Remove this file and change every
+-- password before real students use the app.
+-- =========================================================================
 -- Reset ALL user passwords to Test@1234
 -- Run this in your Supabase SQL Editor
 -- =========================================================================

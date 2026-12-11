@@ -1,4 +1,7 @@
 -- =========================================================================
+-- TEST ACCOUNTS FOR DEVELOPMENT ONLY. Remove these before real students use
+-- the app, and change every password.
+-- =========================================================================
 -- DormFlow — Create Test Accounts (Warden, Security, Admin, Student)
 -- Run this script in your Supabase SQL Editor to populate test users.
 -- =========================================================================

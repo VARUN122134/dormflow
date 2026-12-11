@@ -1,4 +1,4 @@
-﻿import { getCurrentUser } from '../../auth.js';
+import { getCurrentUser } from '../../auth.js';
 import { getUsers, saveAttendanceSnapshot } from '../../store.js';
 import { caretakerNav, showToast, escapeHtml, renderAvatar, renderLogoutIcon } from '../../helpers.js';
 import { supabase } from '../../supabase.js';
@@ -26,21 +26,27 @@ export default async function caretakerAutoAttendance(app) {
       if (!error && files) {
         const hostelFiles = files.filter(f => f.name.startsWith(hostelType.toLowerCase()));
         if (hostelFiles.length > 0) {
+          const rows = [];
+          for (const f of hostelFiles) {
+            // The bucket is private, so build a short-lived signed link.
+            const { data: signed } = await supabase.storage
+              .from('attendance-snapshots')
+              .createSignedUrl(f.name, 3600);
+            const fileUrl = signed?.signedUrl || '#';
+            const datePart = f.name.replace(/^.+_(\d{4}-\d{2}-\d{2})\.csv$/, '$1');
+            rows.push(`
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--surface-container);">
+                <span class="fs-12">${datePart}</span>
+                <a href="${escapeHtml(fileUrl)}" target="_blank" class="btn btn-sm btn-primary" style="font-size:11px;padding:4px 8px;text-decoration:none;" download>
+                  <span class="material-icons-outlined" style="font-size:14px;">download</span> CSV
+                </a>
+              </div>
+            `);
+          }
           snapshotsHtml = `
             <div class="card mb-sm">
               <div class="fs-14 fw-600 mb-sm">Past Snapshots</div>
-              ${hostelFiles.map(f => {
-                const { data: { publicUrl } } = supabase.storage.from('attendance-snapshots').getPublicUrl(f.name);
-                const datePart = f.name.replace(/^.+_(\d{4}-\d{2}-\d{2})\.csv$/, '$1');
-                return `
-                  <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--surface-container);">
-                    <span class="fs-12">${datePart}</span>
-                    <a href="${publicUrl}" target="_blank" class="btn btn-sm btn-primary" style="font-size:11px;padding:4px 8px;text-decoration:none;" download>
-                      <span class="material-icons-outlined" style="font-size:14px;">download</span> CSV
-                    </a>
-                  </div>
-                `;
-              }).join('')}
+              ${rows.join('')}
             </div>
           `;
         }
@@ -61,8 +67,8 @@ export default async function caretakerAutoAttendance(app) {
         </header>
 
         <div class="page-content">
-          <h2 class="m-0 mb-xs fs-20 fw-600">${hostelType} Hostel ΓÇö Daily Attendance</h2>
-          <p class="m-0 mb-md fs-13 c-outline">${today} ΓÇó Auto-tracked via gate scans (8 PM cutoff)</p>
+          <h2 class="m-0 mb-xs fs-20 fw-600">${hostelType} Hostel — Daily Attendance</h2>
+          <p class="m-0 mb-md fs-13 c-outline">${today} • Auto-tracked via gate scans (8 PM cutoff)</p>
 
           <div class="flex gap-sm mb-md">
             <div class="stat-card" style="padding:10px;"><div class="stat-value" style="font-size:18px;color:var(--primary-container);">${students.length}</div><div class="stat-label" style="font-size:10px;">Total</div></div>
@@ -88,7 +94,7 @@ export default async function caretakerAutoAttendance(app) {
                   const yrAbsent = yrStudents.filter(s => s.activeStatus === 'OUT');
                   return `
                     <div style="margin-bottom:8px;">
-                      <div style="font-size:12px;font-weight:500;color:var(--on-surface-variant);margin-bottom:4px;">Year ${escapeHtml(year)} ΓÇö ${yrPresent.length} Present / ${yrAbsent.length} Absent</div>
+                      <div style="font-size:12px;font-weight:500;color:var(--on-surface-variant);margin-bottom:4px;">Year ${escapeHtml(year)} — ${yrPresent.length} Present / ${yrAbsent.length} Absent</div>
                       <table style="width:100%;border-collapse:collapse;font-size:11px;">
                         <thead>
                           <tr style="background:var(--surface-container);">
