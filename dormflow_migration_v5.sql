@@ -400,19 +400,19 @@ begin
   if not exists (select 1 from pg_policies where tablename = 'objects' and policyname = 'avatars_insert' and schemaname = 'storage') then
     create policy "avatars_insert" on storage.objects
       for insert to authenticated
-      with check (bucket_id = 'avatars');
+      with check (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
   end if;
   if not exists (select 1 from pg_policies where tablename = 'objects' and policyname = 'avatars_update' and schemaname = 'storage') then
     create policy "avatars_update" on storage.objects
       for update to authenticated
-      using (bucket_id = 'avatars');
+      using (bucket_id = 'avatars' and (storage.foldername(name))[1] = auth.uid()::text);
   end if;
 end $$;
 
 -- Attendance snapshots bucket
 insert into storage.buckets (id, name, public)
-values ('attendance-snapshots', 'attendance-snapshots', true)
-on conflict (id) do nothing;
+values ('attendance-snapshots', 'attendance-snapshots', false)
+on conflict (id) do update set public = false;
 
 do $$
 begin
